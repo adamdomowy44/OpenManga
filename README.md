@@ -19,6 +19,7 @@ narrated video.</strong></p>
   <a href="#features">Features</a> &nbsp;·&nbsp;
   <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp;
   <a href="#docker-deployment">Deploy</a> &nbsp;·&nbsp;
+  <a href="#uruchomienie-lokalne-windows--podman--chatterbox-tts">Podman + Chatterbox (PL)</a> &nbsp;·&nbsp;
   <a href="#ai-providers-bring-your-own-key">Providers</a> &nbsp;·&nbsp;
   <a href="#running-without-any-api-keys">No-key demo</a> &nbsp;·&nbsp;
   <a href="docs/EXTENDING.md">Extending</a> &nbsp;·&nbsp;
@@ -165,14 +166,14 @@ Full detail, including arm64 and air-gapped notes: [docs/REQUIREMENTS.md](docs/R
 ## Docker deployment
 ```bash
 cp .env.example .env         # set POSTGRES_PASSWORD, SESSION_SECRET (openssl rand -hex 32), public URLs, INITIAL_ADMIN_*
-docker compose up -d --build
-docker compose ps            # migrate exits 0; api/nginx healthy
+podman compose up -d --build
+podman compose ps            # migrate exits 0; api/nginx healthy
 open http://127.0.0.1:3480/app/
 bun db:seed                  # optional demo project, mock art, no API calls
-                             # (in the api container: docker compose exec api bun db:seed --owner <user>)
+                             # (in the api container: podman compose exec api bun db:seed --owner <user>)
 ```
 Sign-up is closed by default (`REGISTRATION_ENABLED=false`): create the first account with `INITIAL_ADMIN_*` in
-`.env` or `docker compose exec api bun admin:create`, and open registration only if you want anyone with the URL
+`.env` or `podman compose exec api bun admin:create`, and open registration only if you want anyone with the URL
 to be able to sign up. New projects start with a $5 spend cap that asks for confirmation before it is exceeded;
 change or clear it in project settings.
 
@@ -191,14 +192,123 @@ services:
   kokoro: { image: "ghcr.io/pr0h0/openmanga-kokoro:0.23.0", build: !reset null }
   whisper: { image: "ghcr.io/pr0h0/openmanga-whisper:0.23.0", build: !reset null }
 ```
-Then `docker compose pull && docker compose up -d`. Use a version that exists as a release tag, and pin it rather
+Then `podman compose pull && podman compose up -d`. Use a version that exists as a release tag, and pin it rather
 than `latest` so an upgrade is something you choose (each release also carries its minor tag, here `0.22`). `!reset`
-needs Compose v2.24 or newer; on older versions drop the `build:` keys and run `docker compose up -d --no-build`.
+needs Compose v2.24 or newer; on older versions drop the `build:` keys and run `podman compose up -d --no-build`.
+
+## Uruchomienie lokalne (Windows + Podman + Chatterbox TTS)
+
+To repozytorium jest skonfigurowane pod lokalną architekturę **dwu-stackową** na Windows (Podman + WSL2), w której lokalną syntezę mowy przejmuje **Chatterbox Multilingual TTS** (`chatterbox-tts==0.1.7`, język polski, `CFG_WEIGHT=0.3`, `TEMPERATURE=0.7`) zamiast `kokoro`:
+
+1. **Stack TTS** ([chatterbox-tts-api/docker/docker-compose.cpu.yml](chatterbox-tts-api/docker/docker-compose.cpu.yml)) — uruchamia `chatterbox-tts-api-cpu` na porcie `4123` i tworzy sieć **`docker_default`**.
+2. **Stack OpenManga** ([docker-compose.yml](docker-compose.yml) + automatycznie dołączany [docker-compose.override.yml](docker-compose.override.yml)) — podpina `api` i `worker` do zewnętrznej sieci `docker_default`, ustawia `TTS_ENABLED=true`, `TTS_WORKER_CONCURRENCY=1` i dopuszcza lokalne adresy prywatne (`http://chatterbox-tts-api-cpu:4123/v1`).
+
+> **Kolejność startu ma znaczenie:** najpierw uruchamiaj `chatterbox-tts` (tworzy sieć `docker_default`), dopiero potem OpenManga. Nie uruchamiaj jednocześnie `kokoro` (profil `tts`) — sam Chatterbox zużywa ~4,8–5,6 GB RAM; zalecane minimum dla maszyny Podman to **12–16 GiB RAM**.
+
+### Wymagane ustawienia `.env` dla lokalnego HTTP (`127.0.0.1:3480`)
+
+Utwórz `.env` na bazie [.env.example](.env.example) i ustaw przynajmniej:
+
+```env
+POSTGRES_PASSWORD=<losowe-haslo>
+SESSION_SECRET=<min-32-znaki-hex>
+APP_PUBLIC_URL=http://127.0.0.1:3480/app
+API_PUBLIC_URL=http://127.0.0.1:3480/api
+CDN_PUBLIC_URL=http://127.0.0.1:3480/cdn
+COOKIE_SECURE=false
+```
+
+*(Zostawienie `COOKIE_SECURE=true` przy zwykłym HTTP może powodować utratę sesji po zalogowaniu.)*
+
+### Szybki start (codzienne uruchomienie, gdy obrazy już istnieją)
+
+```powershell
+# 1. Start maszyny Podman (jeśli zatrzymana)
+podman machine start
+
+# 2. Start Chatterbox TTS (tworzy sieć docker_default)
+Push-Location C:\GitHub\Programs\OpenManga\chatterbox-tts-api\docker
+podman compose -f docker-compose.cpu.yml up -d --no-build chatterbox-tts
+Pop-Location
+
+# 3. Start OpenManga (jawna lista usług — bez kokoro)
+Set-Location C:\GitHub\Programs\OpenManga
+podman compose up -d postgres redis migrate api worker nginx
+```
+
+### Pierwsze uruchomienie lub przebudowa obrazów (cold start)
+
+```powershell
+# Opcjonalnie przed pierwszym startem (gdy VM jest zatrzymana) — zwiększ RAM VM:
+podman machine set --memory 12288
+podman machine start
+
+# 1. Budowa obrazu Chatterbox bezpośrednio przez `podman build` (zalecane na Windows)
+Set-Location C:\GitHub\Programs\OpenManga
+podman build -t docker.io/library/docker-chatterbox-tts:latest -f chatterbox-tts-api/docker/Dockerfile.cpu chatterbox-tts-api
+
+# 2. Uruchomienie Chatterbox (pierwszy start pobiera ~3 GB wag do wolumenu chatterbox-models pod /cache/hf)
+Push-Location C:\GitHub\Programs\OpenManga\chatterbox-tts-api\docker
+podman compose -f docker-compose.cpu.yml up -d --no-build chatterbox-tts
+Pop-Location
+
+# 3. Rejestracja polskich próbek głosu (WAV 24 kHz 16-bit PCM) i ustawienie domyślnego głosu PL
+Set-Location C:\GitHub\Programs\OpenManga
+curl.exe -fsS -X POST http://127.0.0.1:4123/voices `
+  -F "voice_name=male_pl" -F "language=pl" `
+  -F "voice_file=@chatterbox-tts-api/voice-samples/male_pl.wav;type=audio/wav"
+curl.exe -fsS -X POST http://127.0.0.1:4123/voices `
+  -F "voice_name=female_pl" -F "language=pl" `
+  -F "voice_file=@chatterbox-tts-api/voice-samples/female_pl.wav;type=audio/wav"
+curl.exe -fsS -X POST http://127.0.0.1:4123/voices/default -F "voice_name=male_pl"
+
+# 4. Budowa i start OpenManga (migrate, api i worker współdzielą obraz openmanga-app:1)
+podman compose build migrate nginx
+podman compose up -d postgres redis migrate api worker nginx
+
+# 5. Utworzenie pierwszego administratora (tylko dla pustej bazy, gdy brak INITIAL_ADMIN_*)
+podman compose exec api bun admin:create
+```
+
+### Weryfikacja i adresy usług
+
+```powershell
+# Status kontenerów (migrate = Exited (0), pozostałe = healthy, kokoro zatrzymany):
+podman ps -a --format "table {{.Names}}`t{{.Status}}`t{{.Ports}}"
+
+# Sprawdzenie gotowości HTTP:
+Invoke-RestMethod http://127.0.0.1:4123/health
+Invoke-RestMethod http://127.0.0.1:4123/v1/voices
+Invoke-RestMethod http://127.0.0.1:3480/readyz
+```
+
+* **Aplikacja OpenManga**: `http://127.0.0.1:3480/app/`
+* **Chatterbox Swagger / zarządzanie głosami**: `http://127.0.0.1:4123/docs`
+* **Podpięcie Chatterbox w UI OpenManga**: w ustawieniach konta dodaj dostawcę typu `openai_compatible` z adresem `http://chatterbox-tts-api-cpu:4123/v1`, dowolnym niepustym kluczem i modelem `chatterbox`; na stronie **Narration** ustaw język `Polish (pl)` oraz głos `male_pl` lub `female_pl`.
+
+### Restart po zmianie `.env` i zatrzymanie stacku
+
+```powershell
+# Przeładowanie api i worker po zmianie zmiennych w .env (bez uruchamiania kokoro):
+podman compose up -d --no-deps api worker
+
+# Zatrzymanie całego stacku z zachowaniem danych (NIGDY nie używaj flagi -v):
+Set-Location C:\GitHub\Programs\OpenManga
+podman compose down
+Push-Location C:\GitHub\Programs\OpenManga\chatterbox-tts-api\docker
+podman compose -f docker-compose.cpu.yml down
+Pop-Location
+
+# Opcjonalnie zatrzymanie maszyny WSL2 Podman:
+podman machine stop
+```
+
+Pełna procedura diagnostyczno-naprawcza (E2E, weryfikacja sieci `docker_default`, test syntezy WAV) znajduje się w [plan_reperacja.md](plan_reperacja.md).
 
 ## Local development
 ```bash
 cp .env.example .env
-docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d postgres redis kokoro
+podman compose -f docker-compose.yml -f docker-compose.dev.yml up -d postgres redis kokoro
 bun install
 DATABASE_URL=postgres://openmanga:<pw>@localhost:55432/openmanga REDIS_URL=redis://localhost:56379 ASSET_ROOT=./data/assets TEMP_ROOT=./data/tmp \
   KOKORO_URL=http://localhost:58000 AI_MOCK_MODE=true NODE_ENV=development bun db:migrate
@@ -206,7 +316,7 @@ bun dev                      # api :3000, worker, web :5173 (proxies /api and /c
 ```
 (The dev override exposes Postgres on 55432, Redis on 56379 and Kokoro on 58000, all loopback-only; use `TTS_PROVIDER=fake` to skip Kokoro.) To avoid installing Bun on the host, prefix commands with `./scripts/bunx.sh`.
 
-Full container development: `docker compose up --build`.
+Full container development: `podman compose up --build`.
 
 ## Environment configuration
 All configuration is validated at startup by `packages/config` (Zod). Only three variables are required:
@@ -261,7 +371,7 @@ film, browsable unpacked, importable from the release assets):
   itself. `IMPORT_MAX_UPLOAD_MB` is the ceiling, and `client_max_body_size` on that nginx route has to match it.
 - Or on the server, from a URL or a path:
   ```bash
-  docker compose exec api bun db:seed --owner <user> \
+  podman compose exec api bun db:seed --owner <user> \
     --samples https://github.com/pr0h0/openmanga-samples/releases/latest/download/openmanga-sample-film.zip \
     --sha256 5820a8c2fd34fddfeebf6cd350e6b9a0e2bb16a1810dc7a84d42092e2e08ba9f
   ```
@@ -346,15 +456,18 @@ suggestions in the picker — any model id the provider accepts can be typed in.
 ## Common troubleshooting
 | Symptom | Fix |
 | --- | --- |
-| `migrate` exits 1 | `docker compose logs migrate`; usually `DATABASE_URL`/password mismatch with an existing `postgres-data` volume |
+| `migrate` exits 1 | `podman compose logs migrate`; usually `DATABASE_URL`/password mismatch with an existing `postgres-data` volume |
 | API refuses to start: "AI_MOCK_MODE=true is refused in production" | set `AI_MOCK_MODE=false` or use the `mock` HTTP profile instead |
-| First narration is slow | Kokoro downloads its model on the first narration, and loads it again after an idle spell; watch `docker compose logs -f kokoro` |
+| First narration is slow | Kokoro downloads its model on the first narration, and loads it again after an idle spell; watch `podman compose logs -f kokoro` |
 | Login works but session is lost | `COOKIE_SECURE=true` requires HTTPS; use `COOKIE_SECURE=false` for plain-HTTP local access |
 | `csrf_failed` from scripts | fetch `/api/auth/me` first and send the `om_csrf` cookie value as `x-csrf-token` |
-| Images 404 via `/cdn` | asset trashed or no project access; check `docker compose logs api nginx` |
-| Jobs stay queued | `docker compose logs worker`; check Redis health and the `outbox pending` count in Admin → Overview |
-| Cloudflare 1033 / 530 | tunnel not connected: `docker compose logs cloudflared`; QUIC blocked → keep `CLOUDFLARED_PROTOCOL=http2` |
+| Images 404 via `/cdn` | asset trashed or no project access; check `podman compose logs api nginx` |
+| Jobs stay queued | `podman compose logs worker`; check Redis health and the `outbox pending` count in Admin → Overview |
+| Cloudflare 1033 / 530 | tunnel not connected: `podman compose logs cloudflared`; QUIC blocked → keep `CLOUDFLARED_PROTOCOL=http2` |
 | Provider failures | Generation → job inspector shows the sanitized reason and provider request id; auth/policy errors are not retried |
+| `unable to connect to Podman socket` | Podman WSL2 VM is stopped; run `podman machine start` and check `podman machine list` |
+| `network docker_default declared as external, but could not be found` | Start `chatterbox-tts` from `chatterbox-tts-api/docker` (`docker-compose.cpu.yml`) before starting OpenManga |
+| `chatterbox-tts-api-cpu` exits with code `137` (OOM) | Keep `openmanga-kokoro-1` stopped and raise Podman VM RAM (`podman machine set --memory 12288` while stopped) |
 
 ## Licence and contributing
 Apache-2.0 ([LICENSE](LICENSE), attributions in [NOTICE](NOTICE)). The name and logo are not covered by the code

@@ -3,6 +3,7 @@ dist
 *.tsbuildinfo
 .env
 data/
+docs_my/
 backups/
 *.log
 tests/e2e/test-results

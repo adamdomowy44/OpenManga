@@ -170,7 +170,8 @@ services:
       TEMPERATURE: ${CHATTERBOX_TEMPERATURE:-0.8}
       MODEL_CACHE_DIR: /cache
       HF_HOME: /cache/huggingface
-      VOICE_LIBRARY_DIR: /app/voices
+      HF_TOKEN: ${HF_TOKEN:-}
+      VOICE_LIBRARY_DIR: /voices
     # Odkomentuj przy karcie NVIDIA i skonfigurowanym CDI w Podmanie:
     # devices:
     #   - nvidia.com/gpu=all
@@ -178,20 +179,20 @@ services:
       - "${CHATTERBOX_BIND:-127.0.0.1}:${CHATTERBOX_PORT:-4123}:4123"
     volumes:
       - chatterbox-cache:/cache
-      - chatterbox-voices:/app/voices
+      - chatterbox-voices:/voices
     healthcheck:
       test:
         [
           "CMD",
-          "python",
+          "python3",
           "-c",
-          "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:4123/health', timeout=5).status==200 else 1)",
+          "import json,sys,urllib.request; r=urllib.request.urlopen('http://127.0.0.1:4123/health',timeout=5); d=json.loads(r.read() or b'{}'); sys.exit(0 if r.status==200 and d.get('model_loaded') is not False else 1)",
         ]
       interval: 15s
       timeout: 10s
       retries: 40
       start_period: 60s
-    networks: [internal, edge]
+    networks: [internal]
 
   # Lekki bezplikowy adapter protokołu OpenManga (/health, /voices, /synthesize -> WAV) na chatterbox-tts-api (/v1/audio/speech).
   # Eliminuje niezgodność formatu PCM vs WAV oraz pozwala pokazać wgrane polskie głosy bezpośrednio w Settings -> Narration voice.
@@ -204,13 +205,13 @@ services:
       UPSTREAM_URL: http://chatterbox-tts-api:4123
       UPSTREAM_TIMEOUT: ${CHATTERBOX_TIMEOUT_SECONDS:-180}
     command:
-      - python
+      - python3
       - -c
       - |
         import http.server, json, os, urllib.error, urllib.request
         UP = os.environ["UPSTREAM_URL"].rstrip("/")
         TO = float(os.environ.get("UPSTREAM_TIMEOUT", "180"))
-        DEFAULT_VOICE = {"id": "default", "name": "Chatterbox Default (Multilingual)", "language": "pl"}
+        DEFAULT_VOICE = {"id": "default", "name": "Chatterbox Default (EN - wgraj glos PL przez /voices)", "language": "en"}
 
         def send_json(h, code, obj):
             b = json.dumps(obj).encode()
@@ -228,11 +229,14 @@ services:
                 if self.path == "/health":
                     try:
                         with urllib.request.urlopen(UP + "/health", timeout=5) as r:
-                            if r.status == 200:
+                            raw = r.read().decode("utf-8", errors="ignore")
+                            d = json.loads(raw) if raw.strip().startswith("{") else {}
+                            st = str(d.get("status", "")).lower()
+                            if r.status == 200 and d.get("model_loaded") is not False and st not in ("loading", "starting", "initializing"):
                                 return send_json(self, 200, {"status": "ready", "model_version": "chatterbox-multilingual"})
+                            return send_json(self, 503, {"status": "loading", "detail": raw[:200] or "model loading"})
                     except Exception as e:
                         return send_json(self, 503, {"status": "loading", "detail": str(e)})
-                    return send_json(self, 503, {"status": "loading"})
 
                 if self.path == "/voices":
                     out = [DEFAULT_VOICE]
@@ -246,7 +250,7 @@ services:
                                     vid = v if isinstance(v, str) else (v.get("name") or v.get("id") or v.get("voice_name"))
                                     if vid and vid not in seen:
                                         seen.add(vid)
-                                        lang = (v.get("language") or "pl") if isinstance(v, dict) else "pl"
+                                        lang = (v.get("language") or "en") if isinstance(v, dict) else "en"
                                         out.append({"id": vid, "name": vid, "language": lang})
                     except Exception:
                         pass
@@ -292,7 +296,7 @@ services:
       chatterbox-tts-api:
         condition: service_started
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/voices', timeout=3).status==200 else 1)"]
+      test: ["CMD", "python3", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/voices', timeout=3).status==200 else 1)"]
       interval: 10s
       timeout: 5s
       retries: 10
