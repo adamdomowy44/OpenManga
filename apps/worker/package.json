@@ -1,0 +1,30 @@
+{
+  "name": "@openmanga/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/main.ts",
+    "start": "bun src/standby.ts"
+  },
+  "dependencies": {
+    "@openmanga/ai-image": "workspace:*",
+    "@openmanga/ai-text": "workspace:*",
+    "@openmanga/ai-video": "workspace:*",
+    "@openmanga/audio": "workspace:*",
+    "@openmanga/config": "workspace:*",
+    "@openmanga/db": "workspace:*",
+    "@openmanga/domain": "workspace:*",
+    "@openmanga/image-utils": "workspace:*",
+    "@openmanga/logger": "workspace:*",
+    "@openmanga/prompts": "workspace:*",
+    "@openmanga/queue": "workspace:*",
+    "@openmanga/schemas": "workspace:*",
+    "@openmanga/services": "workspace:*",
+    "@openmanga/storage": "workspace:*",
+    "fflate": "^0.8.2",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "pdf-lib": "^1.17.1"
+  }
+}

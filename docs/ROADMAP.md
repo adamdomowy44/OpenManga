@@ -1,0 +1,94 @@
+# Roadmap
+
+Only unfinished work: what is being considered, and what will not be built. Everything that has shipped is in
+[CHANGELOG.md](../CHANGELOG.md). Nothing here carries a date or a promise; items move when someone builds them.
+
+## Planned
+
+Grouped by area, roughly most useful first within each.
+
+### Production you can trust
+
+- **Snapshots and undo** for risky project-wide actions such as re-planning a chapter or a bulk regeneration.
+- **Fork a chapter.** Keep a chapter's current production as one version and re-plan a copy, once snapshots exist.
+
+### Canon and continuity
+
+- **Rules checked in the artwork.** The continuity check tests fixed rules against what the plan, dialogue and
+  narration say; checking them in the finished panels by vision ("system windows are blue") is still to do.
+
+### Panels and images
+
+
+### Custom models and local generation
+
+- **ComfyUI backend.** An optional image backend at a ComfyUI server you run: custom checkpoints, LoRAs, ControlNet and
+  OpenPose, IP-Adapter, regional prompts and local GPUs. OpenManga keeps the story, assets, jobs, budgets and records;
+  ComfyUI only runs the image graph, and node graphs stay out of the core data model.
+- **Character and style LoRAs.** Train from approved references and panels (a dataset builder with cropping,
+  captions and a quality report), or register LoRAs you already have; version them, combine a character with a style at
+  set weights, and record which models and weights drew each image. Used where the backend supports it, plain
+  references elsewhere.
+
+### Video
+
+- **Video shots as their own layer.** Panels stay the story and comic units; a video shot list on top of them (a
+  shot drawn from a panel, a crop of one, or a title card, with its narration, length, move and transition). Today a
+  shot is a panel with video settings, which is enough until one panel needs to become several shots.
+- **Timeline editor.** Video and audio tracks (shots, titles and overlays; narration, music and ambience, effects)
+  with waveforms, zoom, markers, shot lengths set by dragging, reorder, split and duplicate, pan and zoom keyframes,
+  title tracks, alternative takes per shot, locked tracks, and rendering a selected range from the cached sections.
+
+### Sound and voices
+
+- **Music and ambience.** Music per scene mood (one ducked music bed per film exists since 0.19.0), and ambience
+  beds tagged from the scene's time, weather and mood. From a library the user supplies, so nothing
+  with unclear licensing ships in the repository.
+- **Sound effects.** A tagged local library of effects (footsteps, impacts, doors, crowds, thunder) on its own track,
+  with cues suggested from the panels' sound effects and actions, never inserted unasked.
+- **Voice casting.** Voices per character for dialogue as well as the narrator, saved narrator profiles, and cloned or
+  custom voices where a provider allows it.
+
+### Publishing and repurposing
+
+- **Publish to YouTube.** Upload the YouTube package's video, title, description,
+  tags, chapters, subtitles and thumbnail as a resumable upload: private by default (never public unless chosen),
+  optional scheduling, playlist, language and category, the altered-or-synthetic content declaration, processing
+  status, retry without re-rendering, and the video id kept on the export. It adds the upload scope to the channel
+  connections YouTube stats already make. (Unaudited API projects can only upload privately.)
+
+### Import, agents and automation
+
+- **More story formats.** Import `.docx`, `.epub`, `.pdf`, Markdown, Fountain screenplays, subtitle files and web
+  articles, each landing as an ordinary story revision.
+- **Custom workflows.** Advanced users arrange the production steps (with stops for approval, checks, capped retries)
+  from the same actions a production run calls, never separate implementations.
+- **Triggers and webhooks.** Schedules ("submit batches at 01:00"), incoming and outgoing webhooks, and triggers on a
+  new story revision, a finished batch or run, a failed job, a spend threshold or all comments resolved.
+
+### Collaboration and review
+
+- **Review states.** A reviewer role between viewer and editor, Draft → Needs review → Approved → Locked on panels,
+  pages and chapters, bulk approval, approval required before chosen production steps, and approval history.
+- **Ownership transfer.** The new owner accepts and the current one confirms; provider keys never move, agent grants are
+  re-checked, budget settings pass to the new owner, and the transfer is audited.
+
+### Assets and infrastructure
+
+- **Cold archives.** Move a finished project's files to cheaper storage (or one package) and bring them back on
+  demand; the server-wide and per-project storage policies, per-kind ages and project caps shipped.
+- **Content Credentials.** Sign exports with C2PA manifests built from the provenance record that already ships with
+  them.
+
+## Deliberately not built
+
+| Item | Why not | What would change it |
+| --- | --- | --- |
+| **Automatic image-provider failover** | Silently switching image models mid-chapter breaks visual consistency, which is the point of the product. Quota and auth failures already pause the batch so you can pick another key and resume. The narrow safe case did ship: a content-policy block retries once on a fallback provider you nominate and flags the panel for review (see `docs/AI_PIPELINE.md`). | A text-model failover chain is asked for, or image failover can be limited to the same model family. |
+| **Teams and organisations** (seats, org billing, tenancy) | Per-project roles and invitations exist (`project_members`). Orgs and billing only matter for a hosted multi-tenant service; this is a self-hosted app. | A hosted offering is decided. Tenancy would need to land before that launch — retrofitting it later is costly. |
+| **Crossfades between shots** | Hard cuts read correctly for narrated comic and film output, and crossfades would break the frame-exact hold arithmetic the duration check depends on. | Enough demand to justify reworking the timing model. |
+| **Burned-in subtitles on long videos** | The `.srt` sidecar covers players and uploads without baking one language into the pixels. Shorts are the exception: they can have captions drawn in. | — |
+| **Converting comic projects to film** | A conversion means re-planning and regenerating every panel at a new aspect, i.e. a fresh project with extra steps. | — |
+| **6-panel and larger grid layouts** | Pages are capped at 5 panels by product decision: legibility and fewer blank strips. | The cap changes. |
+| **Managed hosting, SLAs, provider billing** | Out of scope for a self-hosted project. | — |
+| **Telemetry or analytics** | There is none, and there will not be. Outbound requests go only to the AI providers you configure, the one-time model download for local TTS, and the client metadata document an MCP agent names when it connects by URL. YouTube stats add Google's APIs, only once an administrator sets up an OAuth client, and only for the channels you connect yourself and the videos you link: they read your own videos' numbers, and nothing about you or the app is sent anywhere. Publishing to YouTube (above) would use the same connection. | — |

@@ -1,0 +1,33 @@
+{
+  "name": "@openmanga/api",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.3.0",
+    "@openmanga/ai-text": "workspace:*",
+    "@openmanga/audio": "workspace:*",
+    "@openmanga/auth": "workspace:*",
+    "@openmanga/config": "workspace:*",
+    "@openmanga/db": "workspace:*",
+    "@openmanga/domain": "workspace:*",
+    "@openmanga/image-utils": "workspace:*",
+    "@openmanga/logger": "workspace:*",
+    "@openmanga/mail": "workspace:*",
+    "@openmanga/prompts": "workspace:*",
+    "@openmanga/queue": "workspace:*",
+    "@openmanga/schemas": "workspace:*",
+    "@openmanga/services": "workspace:*",
+    "@openmanga/storage": "workspace:*",
+    "@openmanga/testing": "workspace:*",
+    "hono": "^4.9.0",
+    "ioredis": "^5.7.0",
+    "zod": "^4.1.0"
+  },
+  "exports": {
+    ".": "./src/app.ts"
+  },
+  "scripts": {
+    "dev": "bun --watch src/server.ts",
+    "start": "bun src/server.ts"
+  }
+}

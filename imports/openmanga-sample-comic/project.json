@@ -1,0 +1,3271 @@
+{
+  "schemaVersion": 1,
+  "exportedAt": "2026-09-16T15:48:29.862Z",
+  "project": {
+    "title": "The Backward Hour",
+    "description": "A clockmaker repairs a clock that runs backwards, and the room begins to un-age around him.",
+    "projectType": "manhwa",
+    "language": "en",
+    "readingDirection": "ltr",
+    "colorMode": "full_color",
+    "settings": {
+      "author": "",
+      "format": "comic",
+      "budgetUsd": 5,
+      "pageWidth": 1600,
+      "pageGutter": 0.015,
+      "pageHeight": 2400,
+      "pageMargin": 0.03,
+      "webtoonGap": 40,
+      "worldNotes": "",
+      "imageQuality": "low",
+      "webtoonWidth": 800,
+      "narrationSpeed": 1,
+      "narrationStyle": "",
+      "narrationVoice": "am_adam",
+      "narrationPauseMs": 350,
+      "sceneBreakPauseMs": 700,
+      "webtoonChunkHeight": 12000,
+      "narrationWordsPerPanel": 21
+    },
+    "cover": null
+  },
+  "style": {
+    "presetKey": "manhwa",
+    "customDescription": "",
+    "definition": {
+      "shading": "Two-tone cel shading with a soft airbrushed secondary shadow.",
+      "summary": "Contemporary Korean manhwa illustration with polished digital rendering.",
+      "contrast": "Medium contrast, readable silhouettes.",
+      "lighting": "Cinematic rim light and ambient bounce light.",
+      "exclusions": [
+        "text",
+        "lettering",
+        "speech bubbles",
+        "captions",
+        "watermark",
+        "logo",
+        "signature"
+      ],
+      "colorPolicy": "Clean flat base colors with soft gradients; restrained saturation.",
+      "detailLevel": "High detail on faces and hands, simplified clothing folds.",
+      "screenTones": "None.",
+      "faceRendering": "Slim faces, defined jawlines, expressive eyes with specular highlights, consistent proportions.",
+      "lineTreatment": "Thin, confident, uniform-weight lineart with tapered ends.",
+      "motionEffects": "Subtle speed lines and blur only for action beats.",
+      "backgroundRendering": "Semi-realistic painted backgrounds, slightly desaturated behind characters."
+    },
+    "references": []
+  },
+  "storyRevisions": [
+    {
+      "revisionNumber": 1,
+      "source": "initial",
+      "inputKind": "chapter",
+      "title": "The Backward Hour",
+      "content": "Tomas Halloway had repaired four thousand clocks and never once been frightened by one.\n\nThe carriage clock arrived on a Tuesday with no note and no owner. It ticked, which was ordinary. It ticked counterclockwise, which was not. When he set it on the bench and opened the case, the escapement was running in reverse, tooth by patient tooth, and every part of it was clean.\n\nHe watched the dust lift off the bench.\n\nIt rose the way snow rises in a shaken globe, drifting up and away, and behind it the wood was pale and new. The crack in the shop window drew itself closed from both ends until the glass was whole. On the shelf, a mantel clock he had given up on eleven years ago cleared its throat and began to keep perfect time.\n\nTomas put both hands flat on the bench and made himself breathe.\n\nThe backward clock had reached the quarter hour. Its small hand was sliding toward a place he remembered very well: a Tuesday, eleven years ago, when the shop had still had two names on the door and both of them had meant someone.\n\nHe could let it run. That was the whole of the choice, and it took him no time at all to see it.\n\nTomas reached into the case, found the balance wheel with one finger, and held it still.\n\nThe dust came down. The window cracked. The shop was exactly as old as it had been.\n\n\"No,\" he said, to no one, and his voice shook. \"We go forward. That is the entire job.\"",
+      "createdAt": "2026-09-16T15:24:26.570Z"
+    }
+  ],
+  "characters": [
+    {
+      "ref": "c-e17821bb",
+      "name": "Tomas Halloway",
+      "role": "protagonist",
+      "aliases": [],
+      "outfits": [
+        {
+          "name": "Default",
+          "description": "a charcoal work apron with many small pockets over a rolled-sleeve cream shirt, dark trousers, brown leather boots",
+          "isDefault": true
+        }
+      ],
+      "currentVersion": "cv-1a66efc1",
+      "versions": [
+        {
+          "ref": "cv-1a66efc1",
+          "versionNumber": 1,
+          "status": "draft",
+          "description": {
+            "eyes": "deep-set grey eyes, fine lines at the corners",
+            "hair": "dark brown, short and pushed back, greying at the temples",
+            "nose": "straight, slightly long, once broken",
+            "build": "lean and wiry, slightly stooped from years of bench work",
+            "mouth": "thin, usually pressed closed in concentration",
+            "props": [
+              "fine brass tweezers"
+            ],
+            "height": "average height",
+            "summary": "A careful, tired, middle-aged clockmaker who has run his father's repair shop alone for eleven years. The shop is still called Halloway & Son; he is the son.",
+            "weapons": [],
+            "ageRange": "late thirties",
+            "eyebrows": "straight, dark and heavy",
+            "skinTone": "light olive",
+            "wardrobe": "a charcoal work apron with many small pockets over a rolled-sleeve cream shirt, dark trousers, brown leather boots",
+            "faceShape": "narrow with a square jaw and hollow cheeks",
+            "facialHair": "three or four days of dark stubble, never a full beard",
+            "accessories": [
+              "a watchmaker's loupe pushed up on his forehead",
+              "a thin steel wristwatch worn face-inward"
+            ],
+            "personality": "methodical, dry, unsentimental in speech and deeply sentimental in fact",
+            "outfitVariants": [],
+            "immutableTraits": [
+              "male",
+              "grey eyes",
+              "short dark hair greying at the temples",
+              "dark stubble",
+              "loupe on forehead",
+              "charcoal apron",
+              "burn scar on left hand"
+            ],
+            "visualMannerisms": "keeps both hands flat on the bench when thinking",
+            "defaultExpression": "calm, attentive, faintly tired",
+            "genderPresentation": "man",
+            "distinctiveFeatures": [
+              "a pale burn scar across the back of the left hand",
+              "permanently ink-stained right index finger"
+            ]
+          },
+          "immutableTraits": [
+            "male",
+            "grey eyes",
+            "short dark hair greying at the temples",
+            "dark stubble",
+            "loupe on forehead",
+            "charcoal apron",
+            "burn scar on left hand"
+          ],
+          "references": [
+            {
+              "kind": "full_body",
+              "asset": "asset-8dcb5f86",
+              "isPrimary": true,
+              "status": "approved"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "ref": "l-07a2f95e",
+      "name": "Halloway & Son Clock Repair",
+      "currentVersion": "lv-7a6436f4",
+      "versions": [
+        {
+          "ref": "lv-7a6436f4",
+          "versionNumber": 1,
+          "status": "draft",
+          "description": {
+            "kind": "small shop interior",
+            "layout": "a long wooden workbench across the window, floor-to-ceiling shelves of clocks on both side walls, a curtained doorway to a back room",
+            "palette": "warm browns, brass, aged cream plaster, one deep green wall",
+            "summary": "A cramped, warm, clock-crowded repair shop with a tall street window over a long workbench.",
+            "lighting": "low warm light from a single articulated bench lamp, cool daylight falling through the street window",
+            "atmosphere": "dense, quiet, crowded with ticking; dust visible in the window light",
+            "keyFeatures": [
+              "a long cluttered workbench under a tall street window",
+              "walls of mismatched clocks",
+              "an articulated brass bench lamp",
+              "a hairline crack across the lower window pane"
+            ],
+            "architecture": "a narrow ground-floor shop with a high pressed-tin ceiling and one tall street window",
+            "immutableTraits": [
+              "tall street window above the bench",
+              "walls of mismatched clocks",
+              "pressed-tin ceiling",
+              "one deep green wall"
+            ]
+          },
+          "immutableTraits": [
+            "tall street window above the bench",
+            "walls of mismatched clocks",
+            "pressed-tin ceiling",
+            "one deep green wall"
+          ],
+          "references": [
+            {
+              "kind": "location",
+              "asset": "asset-5ec7dee5",
+              "isPrimary": true,
+              "status": "approved"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "props": [],
+  "chapters": [
+    {
+      "ref": "ch-706c5bdd",
+      "order": 1,
+      "title": "The Backward Hour",
+      "summary": "A carriage clock arrives at Halloway & Son Clock Repair with no note and no owner, and it ticks counterclockwise. When Tomas Halloway opens the case he finds the escapement running in reverse and every part spotless — and then the room begins to un-age: dust lifts off the bench, the crack in the shop window draws itself closed, and a mantel clock abandoned eleven years ago starts keeping perfect time. As the small hand slides toward the quarter hour — a Tuesday eleven years back, when the shop still had two names on the door — Tomas sees the choice. He reaches into the case, pins the balance wheel with one finger, and refuses. The dust comes down, the window cracks, and the shop is exactly as old as it was.",
+      "memory": {
+        "openingState": "Ordinary Tuesday at Halloway & Son Clock Repair: Tomas at work, the tall street window carrying its old hairline crack, the mantel clock dead on the shelf, dust settled, every clock in the shop ordinary.",
+        "closingState": "The carriage clock sits silent on the bench with its case back still open and its hands frozen short of the quarter hour; dust has settled, the window crack is back, the mantel clock is dead again, and Tomas has chosen forward time out loud.",
+        "characterStateChanges": [
+          "Tomas moves from routine curiosity to fear, then to a deliberate refusal that steadies him",
+          "Tomas speaks his rule for the first time: 'We go forward. That is the entire job.'"
+        ],
+        "locationStateChanges": [
+          "Shop briefly un-ages (window crack sealed, dust rising, mantel clock running) and then returns to its normal aged state",
+          "The carriage clock is left on the workbench, case back open, movement stopped"
+        ],
+        "revealedFacts": [
+          "The carriage clock arrived with no note and no owner, ticking counterclockwise",
+          "Its escapement runs in reverse yet every part is immaculately clean",
+          "The backward clock un-ages the shop around it — dust lifts, the window crack heals, a dead clock runs perfectly",
+          "The small hand is sliding toward a Tuesday eleven years ago, when the shop carried two names on the door",
+          "Tomas chooses to stop the clock rather than let it run"
+        ],
+        "sourceExcerpt": "Tomas Halloway had repaired four thousand clocks and never once been frightened by one.\n\nThe carriage clock arrived on a Tuesday with no note and no owner. It ticked, which was ordinary. It ticked counterclockwise, which was not. When he set it on the bench and opened the case, the escapement was running in reverse, tooth by patient tooth, and every part of it was clean.\n\nHe watched the dust lift off the bench.\n\nIt rose the way snow rises in a shaken globe, drifting up and away, and behind it the wood was pale and new. The crack in the shop window drew itself closed from both ends until the glass was whole. On the shelf, a mantel clock he had given up on eleven years ago cleared its throat and began to keep perfect time.\n\nTomas put both hands flat on the bench and made himself breathe.\n\nThe backward clock had reached the quarter hour. Its small hand was sliding toward a place he remembered very well: a Tuesday, eleven years ago, when the shop had still had two names on the door and both of them had meant someone.\n\nHe could let it run. That was the whole of the choice, and it took him no time at all to see it.\n\nTomas reached into the case, found the balance wheel with one finger, and held it still.\n\nThe dust came down. The window cracked. The shop was exactly as old as it had been.\n\n\"No,\" he said, to no one, and his voice shook. \"We go forward. That is the entire job.\""
+      },
+      "scenes": [
+        {
+          "ref": "s-d76b6a77",
+          "order": 1,
+          "title": "No Note, No Owner",
+          "summary": "On a Tuesday morning an unclaimed carriage clock arrives at the shop, ticking the wrong way while Tomas examines it.",
+          "location": "l-07a2f95e",
+          "details": {
+            "time": "Tuesday morning, just after opening",
+            "weather": "Clear, mild spring morning; bright steady daylight through the tall street window",
+            "purpose": "Establish the warm, crowded shop and the ordinary craft routine, then plant the single wrong detail: a clock ticking counterclockwise.",
+            "opening": "Tomas unwraps a small parcel left on the bench — a carriage clock with no note and no owner.",
+            "progression": "He sets it down, listens, and notices the second hand sweeping the wrong way.",
+            "climax": "He confirms the tick is running counterclockwise and decides to open it.",
+            "ending": "Screwdriver down, fingers hooked under the case back — he opens the clock.",
+            "continuityNotes": [
+              "Tomas in charcoal work apron over rolled-sleeve cream shirt, dark trousers throughout",
+              "The tall street window keeps its hairline crack for the whole scene",
+              "Carriage clock: brass, small enough for one hand, case back on three screws"
+            ],
+            "initialState": {
+              "shop": "ordinary morning; hairline crack in the tall street window; mantel clock stopped; dust settled; all clocks keeping normal time",
+              "carriage-clock": "wrapped in plain paper on the bench, not yet opened",
+              "tomas-halloway": "at the long workbench in charcoal apron over cream rolled-sleeve shirt, no injuries, calm"
+            },
+            "finalState": {
+              "shop": "unchanged so far; crack still present; dust still settled",
+              "carriage-clock": "on the bench, case-back screws loosened, ticking counterclockwise",
+              "tomas-halloway": "curious, leaning over the bench, screwdriver laid aside"
+            },
+            "continuityDeltas": [
+              "Carriage clock introduced, ticking counterclockwise",
+              "Case-back screws loosened; screwdriver left on the bench"
+            ],
+            "characters": [
+              "c-e17821bb"
+            ]
+          },
+          "beats": [
+            "Parcel with no note arrives",
+            "Tomas sets the clock on the bench",
+            "He hears it ticking the wrong way",
+            "He begins to open the case"
+          ]
+        },
+        {
+          "ref": "s-68bb5600",
+          "order": 2,
+          "title": "The Case Opens",
+          "summary": "Inside the clock the escapement runs in reverse and every part is spotless; then dust lifts off the bench, the window crack heals, and a long-dead mantel clock begins to keep perfect time.",
+          "location": "l-07a2f95e",
+          "details": {
+            "time": "Tuesday morning, minutes later",
+            "weather": "Clear, mild; the daylight angle has shifted only slightly",
+            "purpose": "Deliver the uncanny turn: the reverse movement is immaculate, and the shop itself starts running backwards around Tomas.",
+            "opening": "The case back comes free in his hand and the movement is exposed.",
+            "progression": "He sees the escapement turning backwards, clean as new, then notices dust lifting off the bench.",
+            "climax": "The crack in the shop window draws itself closed and the abandoned mantel clock starts running perfectly.",
+            "ending": "The backward clock's small hand reaches the quarter hour.",
+            "continuityNotes": [
+              "Case back held open in Tomas's left hand or set beside the clock",
+              "Hairline crack seals shut at the end of this scene and stays sealed until the refusal",
+              "Mantel clock on the upper shelf must be visibly the same clock before and after it starts"
+            ],
+            "initialState": {
+              "shop": "hairline crack still present, dust settled, mantel clock stopped",
+              "carriage-clock": "case open, movement exposed, ticking counterclockwise",
+              "tomas-halloway": "at the bench, case back in hand, curious and unafraid"
+            },
+            "finalState": {
+              "shop": "window crack sealed whole, dust drifting upward, mantel clock running and keeping perfect time",
+              "carriage-clock": "open, escapement still running in reverse, small hand approaching the quarter hour",
+              "tomas-halloway": "hands flat on the bench, breathing deliberately"
+            },
+            "continuityDeltas": [
+              "Window crack sealed shut",
+              "Dust drifting upward instead of settling",
+              "Mantel clock running again after eleven years",
+              "Carriage clock small hand closing on the quarter hour",
+              "Case back open beside the clock"
+            ],
+            "characters": [
+              "c-e17821bb"
+            ]
+          },
+          "beats": [
+            "Movement exposed, running backwards",
+            "Every part immaculately clean",
+            "Dust lifts off the bench",
+            "Window crack closes itself",
+            "Mantel clock starts keeping perfect time",
+            "The small hand nears the quarter hour"
+          ]
+        },
+        {
+          "ref": "s-9e56c88e",
+          "order": 3,
+          "title": "The Quarter Hour",
+          "summary": "The backward clock nears the quarter hour — a Tuesday eleven years ago, when the shop had two names on the door — and Tomas realises he can simply let it run.",
+          "location": "l-07a2f95e",
+          "details": {
+            "time": "Tuesday morning, still early",
+            "weather": "Clear and mild, warm light through whole glass",
+            "purpose": "Bring the clock to the remembered date, show what letting it run would restore, and let Tomas see the choice whole.",
+            "opening": "The whole shop stands in suspended sunlight with the small hand inches from the quarter hour.",
+            "progression": "Dust hangs in the air and Tomas looks back at the door his shop no longer shares.",
+            "climax": "He recognises the moment the hand is aimed at and stands over the open case.",
+            "ending": "His hand hovers over the movement, fingers spread, about to close.",
+            "continuityNotes": [
+              "Window glass stays whole, dust stays airborne for the whole scene",
+              "Two brass names on the glass door must stay blurred and unreadable",
+              "Tomas never touches the balance wheel until the next scene"
+            ],
+            "initialState": {
+              "shop": "window whole, dust rising, mantel clock running",
+              "carriage-clock": "open case on the bench, small hand just short of the quarter hour",
+              "tomas-halloway": "standing in the shop, shaken but upright, apron in place"
+            },
+            "finalState": {
+              "shop": "window whole, dust suspended, mantel clock running",
+              "carriage-clock": "open, escapement still turning in reverse, small hand at the quarter hour",
+              "tomas-halloway": "standing over the bench, hand raised above the open case, decision made"
+            },
+            "continuityDeltas": [
+              "Tomas crosses from the bench to the door and back",
+              "Tomas's hand raised over the open case",
+              "Clock's small hand reaches the quarter hour"
+            ],
+            "characters": [
+              "c-e17821bb"
+            ]
+          },
+          "beats": [
+            "Dust hangs motionless in warm light",
+            "The small hand reaches the quarter hour",
+            "Tomas turns to the door with two names on the glass",
+            "He remembers what that Tuesday was",
+            "He sees the whole of the choice"
+          ]
+        },
+        {
+          "ref": "s-7b6d6b1a",
+          "order": 4,
+          "title": "We Go Forward",
+          "summary": "Tomas pins the balance wheel with one finger, the shop snaps back to its proper age, and he says his rule out loud to no one.",
+          "location": "l-07a2f95e",
+          "details": {
+            "time": "Tuesday morning, minutes later",
+            "weather": "Clear, mild; the light has moved a touch warmer toward noon",
+            "purpose": "Pay off the choice: the room re-ages, the clock stops, and Tomas states the rule he lives by.",
+            "opening": "Tomas stands at the bench with his hand above the open case and the shop suspended around him.",
+            "progression": "He presses one finger on the balance wheel and holds it still; the dust comes down and the window crack returns.",
+            "climax": "The shop is exactly as old as it had been.",
+            "ending": "Tomas speaks his rule to no one, and the ordinary Tuesday closes over him again.",
+            "continuityNotes": [
+              "Carriage clock left silent and open on the bench",
+              "Window crack must return identical in shape to its first appearance",
+              "Mantel clock stops again; dust settled on the bench for the rest of the chapter"
+            ],
+            "initialState": {
+              "shop": "window whole, dust airborne, mantel clock running",
+              "carriage-clock": "open, running in reverse, small hand on the quarter hour",
+              "tomas-halloway": "hand raised above the open case, decision made"
+            },
+            "finalState": {
+              "shop": "exactly as before the clock arrived: window cracked, dust settled, mantel clock stopped",
+              "carriage-clock": "silent on the bench, case back still open, hands frozen just short of the quarter hour",
+              "tomas-halloway": "standing upright at the bench, hand flat on the clock case, steady voice"
+            },
+            "continuityDeltas": [
+              "Window crack restored in its original hairline shape",
+              "Dust settled back on the bench",
+              "Mantel clock stopped again",
+              "Carriage clock movement stopped with the balance wheel pinned",
+              "Tomas's voice steadied after shaking"
+            ],
+            "characters": [
+              "c-e17821bb"
+            ]
+          },
+          "beats": [
+            "One finger pins the balance wheel",
+            "Dust falls and the window cracks again",
+            "The shop is exactly as old as it was",
+            "Tomas says 'No.'",
+            "He states the rule: we go forward"
+          ]
+        }
+      ],
+      "pages": [
+        {
+          "ref": "pg-ec8a2c70",
+          "order": 1,
+          "scene": "s-d76b6a77",
+          "layoutTemplate": "four-asymmetric",
+          "width": 1600,
+          "height": 2400,
+          "purpose": "Set the ordinary shop and introduce the wrong-ticking clock on the same page.",
+          "panels": [
+            {
+              "ref": "pn-178cab61",
+              "order": 1,
+              "frame": {
+                "x": 0.03,
+                "y": 0.03,
+                "width": 0.94,
+                "height": 0.2745
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "extreme-wide",
+              "cameraAngle": "eye-level",
+              "storyBeat": "Establish the shop on an ordinary Tuesday morning",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "Establish the shop on an ordinary Tuesday morning",
+                "action": "Tomas looks down at the paper-wrapped parcel on the bench",
+                "sfxIds": [],
+                "emotion": "warm, ordinary, familiar routine",
+                "propIds": [],
+                "lighting": "warm morning sun through the tall street window, soft ambient bounce off pale wood, brass fittings catching bright rim light",
+                "shotType": "extreme-wide",
+                "midground": "Tomas at the bench with the wrapped parcel",
+                "background": "walls crowded with clocks of every size, tall street window with its hairline crack, glass door at back left",
+                "characters": [
+                  {
+                    "pose": "standing, one hand resting on the bench edge",
+                    "action": "looking down at a small paper-wrapped parcel",
+                    "outfit": "charcoal work apron with many small pockets over a rolled-sleeve cream shirt, dark trousers",
+                    "position": "right background at the long workbench",
+                    "expression": "calm, faintly amused",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "workbench edge with a pair of small brass tools laid out",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "deep interior seen down the length of the workbench, bench receding from right foreground to left, tall street window on the right wall",
+                "dialogueIds": [],
+                "narrationIds": [
+                  "6a1dc35e-75df-4e5a-86c6-dea26444e82c"
+                ],
+                "negativeSpace": {
+                  "area": "upper left over the pale upper wall",
+                  "purpose": "narration"
+                },
+                "continuityRequirements": [
+                  "Tomas in charcoal apron over cream rolled-sleeve shirt",
+                  "Hairline crack visible in the tall street window glass"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-bdb26549",
+              "artworkHistory": [
+                "asset-bdb26549"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-fe121611",
+              "order": 2,
+              "frame": {
+                "x": 0.03,
+                "y": 0.3195,
+                "width": 0.3497,
+                "height": 0.361
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "medium",
+              "cameraAngle": "over-shoulder",
+              "storyBeat": "Tomas unwraps the carriage clock and finds nothing else in the parcel",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "Tomas unwraps the carriage clock and finds nothing else in the parcel",
+                "action": "Tomas folds the paper back and exposes the carriage clock",
+                "sfxIds": [],
+                "emotion": "routine curiosity",
+                "propIds": [],
+                "lighting": "warm daylight spilling from the right window, gentle bounce filling the bench top",
+                "shotType": "medium",
+                "midground": "the bench top and the unwrapped brass clock",
+                "background": "shelves of clocks softly out of focus, warm window light",
+                "characters": [
+                  {
+                    "pose": "standing, shoulders square to the bench",
+                    "action": "folding back plain paper from a small brass carriage clock",
+                    "outfit": "charcoal work apron over a rolled-sleeve cream shirt",
+                    "position": "left foreground, back to camera",
+                    "expression": "mild curiosity in the set of his shoulders",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "Tomas's shoulder and apron strap",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "over-shoulder",
+                "composition": "over Tomas's shoulder onto the bench; the clock small at centre of frame, his hands framing it",
+                "dialogueIds": [],
+                "narrationIds": [],
+                "negativeSpace": {
+                  "area": "top right, over the soft-focus shelf",
+                  "purpose": "dialogue"
+                },
+                "continuityRequirements": [
+                  "Carriage clock unwrapped for the first time",
+                  "Tomas sleeves rolled to the elbow"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-7d3e5ee6",
+              "artworkHistory": [
+                "asset-7d3e5ee6"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-d47255a8",
+              "order": 3,
+              "frame": {
+                "x": 0.3947,
+                "y": 0.3195,
+                "width": 0.5753,
+                "height": 0.361
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "close",
+              "cameraAngle": "eye-level",
+              "storyBeat": "The carriage clock sits alone on the bench, ticking",
+              "location": "lv-7a6436f4",
+              "characters": [],
+              "spec": {
+                "beat": "The carriage clock sits alone on the bench, ticking",
+                "action": "the clock ticks with its second hand sweeping backwards",
+                "sfxIds": [],
+                "emotion": "stillness with one wrong note",
+                "propIds": [],
+                "lighting": "warm rim light along the clock's brass edges, soft ambient fill from the window",
+                "shotType": "close",
+                "midground": "the carriage clock, hands visible through its small glass face",
+                "background": "out-of-focus shelf clocks, all warm brass",
+                "characters": [],
+                "foreground": "bench surface and the clock's reflected glow",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "the brass carriage clock centred, a slim faint motion arc at its second hand, bench wood grain around it",
+                "dialogueIds": [],
+                "narrationIds": [],
+                "negativeSpace": {
+                  "area": "lower right on bare bench wood",
+                  "purpose": "sfx"
+                },
+                "continuityRequirements": [
+                  "Carriage clock brass case, glass face, small enough to cup in one hand"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-45221f0a",
+              "artworkHistory": [
+                "asset-45221f0a"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-f09260d4",
+              "order": 4,
+              "frame": {
+                "x": 0.03,
+                "y": 0.6955,
+                "width": 0.94,
+                "height": 0.2745
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "insert",
+              "cameraAngle": "pov",
+              "storyBeat": "Tomas confirms the tick is running counterclockwise",
+              "location": "lv-7a6436f4",
+              "characters": [],
+              "spec": {
+                "beat": "Tomas confirms the tick is running counterclockwise",
+                "action": "the clock's hand slides right to left against the marked hours",
+                "sfxIds": [],
+                "emotion": "quiet wrongness",
+                "propIds": [],
+                "lighting": "warm window reflection across the glass, bright specular glint on the brass bezel",
+                "shotType": "insert",
+                "midground": "the face and hands of the carriage clock",
+                "background": "soft dark of the case interior behind the dial",
+                "characters": [],
+                "foreground": "the glass face with the smeared reflection of a window",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "pov",
+                "composition": "the clock face fills the frame at a slight angle, faint arc showing the hand travelling right to left",
+                "dialogueIds": [],
+                "narrationIds": [],
+                "negativeSpace": {
+                  "area": "bottom left over the blurred bench",
+                  "purpose": "dialogue"
+                },
+                "continuityRequirements": [
+                  "Hands of the carriage clock tripping counterclockwise"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-ab1f45d8",
+              "artworkHistory": [
+                "asset-ab1f45d8"
+              ],
+              "dialogue": [],
+              "sfx": []
+            }
+          ]
+        },
+        {
+          "ref": "pg-482a9896",
+          "order": 2,
+          "scene": "s-d76b6a77",
+          "layoutTemplate": "two-small-large",
+          "width": 1600,
+          "height": 2400,
+          "purpose": "Push the oddity from strange to deliberate as Tomas inspects and opens the clock.",
+          "panels": [
+            {
+              "ref": "pn-f8d584b3",
+              "order": 1,
+              "frame": {
+                "x": 0.03,
+                "y": 0.03,
+                "width": 0.4625,
+                "height": 0.3685
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "medium-close",
+              "cameraAngle": "eye-level",
+              "storyBeat": "Tomas leans in and listens to the ticking clock",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "Tomas leans in and listens to the ticking clock",
+                "action": "Tomas tilts his head to listen to the clock",
+                "sfxIds": [],
+                "emotion": "puzzled interest",
+                "propIds": [],
+                "lighting": "warm side light from the window picking out the line of his cheek and the brass bezel",
+                "shotType": "medium-close",
+                "midground": "Tomas's tilted head and the carriage clock",
+                "background": "blurred shelf clocks behind him",
+                "characters": [
+                  {
+                    "pose": "leaning in, ear angled at the clock, one hand braced on the bench",
+                    "action": "listening to the clock's tick with his eyes narrowed",
+                    "outfit": "charcoal work apron over a rolled-sleeve cream shirt",
+                    "position": "left of frame, head tilted toward the bench",
+                    "expression": "brow furrowed, mouth neutral, listening",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "his braced forearm on the bench",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "Tomas on the left, the small clock low right, his ear turned toward it",
+                "dialogueIds": [],
+                "narrationIds": [],
+                "negativeSpace": {
+                  "area": "top left over the pale background",
+                  "purpose": "dialogue"
+                },
+                "continuityRequirements": [
+                  "Clock still closed, case-back screws loosened"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-aa7ead39",
+              "artworkHistory": [
+                "asset-aa7ead39"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-5e7130e5",
+              "order": 2,
+              "frame": {
+                "x": 0.5075,
+                "y": 0.03,
+                "width": 0.4625,
+                "height": 0.3685
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "close",
+              "cameraAngle": "high",
+              "storyBeat": "His hands turn the last case-back screw with a slim screwdriver",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "His hands turn the last case-back screw with a slim screwdriver",
+                "action": "Tomas backs out the final screw of the case",
+                "sfxIds": [],
+                "emotion": "practiced patience",
+                "propIds": [],
+                "lighting": "warm overhead-daylight mix, brass catching a clean highlight",
+                "shotType": "close",
+                "midground": "the carriage clock's case back",
+                "background": "bench wood and the paper wrapping pushed aside",
+                "characters": [
+                  {
+                    "pose": "both hands steadying the clock, screwdriver pinched between thumb and forefinger",
+                    "action": "turning the last screw out of the case back",
+                    "outfit": "charcoal apron visible at the lower edge, cream sleeve rolled to the elbow",
+                    "position": "hands only, centre frame",
+                    "expression": "",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "his fingers and the small screwdriver",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "high",
+                "composition": "top-down on the bench, clock centred, fingers around it in a loose ring",
+                "dialogueIds": [],
+                "narrationIds": [],
+                "negativeSpace": {
+                  "area": "upper right on the bare bench",
+                  "purpose": "sfx"
+                },
+                "continuityRequirements": [
+                  "Screwdriver present on the bench",
+                  "Case-back screws removed, kept in a small dish"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-87b36d42",
+              "artworkHistory": [
+                "asset-87b36d42"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-0b280b9e",
+              "order": 3,
+              "frame": {
+                "x": 0.03,
+                "y": 0.4135,
+                "width": 0.94,
+                "height": 0.5565
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "medium",
+              "cameraAngle": "eye-level",
+              "storyBeat": "Tomas sets the screwdriver down and hooks his fingers under the case back",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "Tomas sets the screwdriver down and hooks his fingers under the case back",
+                "action": "Tomas lifts the case back off the carriage clock",
+                "sfxIds": [],
+                "emotion": "confident curiosity",
+                "propIds": [],
+                "lighting": "warm key light from the window, soft bounce under his forearms",
+                "shotType": "medium",
+                "midground": "Tomas bent over the clock",
+                "background": "crowded clock shelves and the tall window",
+                "characters": [
+                  {
+                    "pose": "shoulders lowered, both hands on the clock, fingertips under the case-back edge",
+                    "action": "lifting the case back free of the clock",
+                    "outfit": "charcoal work apron with small pockets, cream rolled-sleeve shirt, dark trousers",
+                    "position": "centre right, bent over the bench",
+                    "expression": "focused, slightly smiling",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "the screwdriver laid down on the bench",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "Tomas fills the right two thirds, the open case edge glinting low centre, shelves blurred left",
+                "dialogueIds": [],
+                "narrationIds": [],
+                "negativeSpace": {
+                  "area": "top right above his shoulder",
+                  "purpose": "dialogue"
+                },
+                "continuityRequirements": [
+                  "Screwdriver laid on the bench",
+                  "Case back coming free in his hand"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-47b981ce",
+              "artworkHistory": [
+                "asset-47b981ce"
+              ],
+              "dialogue": [],
+              "sfx": []
+            }
+          ]
+        },
+        {
+          "ref": "pg-296f2892",
+          "order": 3,
+          "scene": "s-68bb5600",
+          "layoutTemplate": "four-grid",
+          "width": 1600,
+          "height": 2400,
+          "purpose": "Show the reverse movement and its first effects on the room.",
+          "panels": [
+            {
+              "ref": "pn-278dd6b9",
+              "order": 1,
+              "frame": {
+                "x": 0.03,
+                "y": 0.03,
+                "width": 0.4625,
+                "height": 0.4625
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "wide",
+              "cameraAngle": "eye-level",
+              "storyBeat": "Tomas bends over the open clock case",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "Tomas bends over the open clock case",
+                "action": "Tomas leans down over the open case",
+                "sfxIds": [],
+                "emotion": "absorbed concentration",
+                "propIds": [],
+                "lighting": "warm morning light from the window, softened across the bench, brass glinting everywhere",
+                "shotType": "wide",
+                "midground": "Tomas over the open clock",
+                "background": "crowded clock shelves and the tall cracked window",
+                "characters": [
+                  {
+                    "pose": "bent forward, weight on his forearms, case back in one hand",
+                    "action": "peering down into the exposed movement",
+                    "outfit": "charcoal work apron over rolled-sleeve cream shirt",
+                    "position": "centre right, over the bench",
+                    "expression": "concentrated, unguarded",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "the bench edge and open paper wrapping",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "the length of the shop with the bench running across the lower third, Tomas centred right, shelves filling the walls",
+                "dialogueIds": [],
+                "narrationIds": [],
+                "negativeSpace": {
+                  "area": "upper left over the shelves",
+                  "purpose": "narration"
+                },
+                "continuityRequirements": [
+                  "Case back open beside the clock",
+                  "Window crack still present in this panel"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-3998c639",
+              "artworkHistory": [
+                "asset-3998c639"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-a625d8fc",
+              "order": 2,
+              "frame": {
+                "x": 0.5075,
+                "y": 0.03,
+                "width": 0.4625,
+                "height": 0.4625
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "close",
+              "cameraAngle": "eye-level",
+              "storyBeat": "The exposed escapement turns in reverse, teeth moving against the expected direction",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "The exposed escapement turns in reverse, teeth moving against the expected direction",
+                "action": "the escapement steps backwards tooth by tooth",
+                "sfxIds": [],
+                "emotion": "fascination shading into unease",
+                "propIds": [],
+                "lighting": "warm directional light raking across the brass, every part gleaming clean",
+                "shotType": "close",
+                "midground": "the escapement and its polished pivots",
+                "background": "the dark inside of the case back",
+                "characters": [
+                  {
+                    "pose": "fingers steadying the case",
+                    "action": "holding the case open while the movement runs",
+                    "outfit": "cream sleeve rolled to the elbow at the frame edge",
+                    "position": "fingertips at the frame edges only",
+                    "expression": "",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "brass teeth and the balance wheel",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "the open movement fills the frame, small arc arrows tracing the backwards travel of the teeth",
+                "dialogueIds": [],
+                "narrationIds": [],
+                "negativeSpace": {
+                  "area": "top right over the blurred case interior",
+                  "purpose": "dialogue"
+                },
+                "continuityRequirements": [
+                  "Escapement running counterclockwise",
+                  "Every component spotless, no grime or wear"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-203718d9",
+              "artworkHistory": [
+                "asset-203718d9"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-382ecf65",
+              "order": 3,
+              "frame": {
+                "x": 0.03,
+                "y": 0.5075,
+                "width": 0.4625,
+                "height": 0.4625
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "medium-close",
+              "cameraAngle": "eye-level",
+              "storyBeat": "Tomas's reaction to the immaculate reverse-running movement",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "Tomas's reaction to the immaculate reverse-running movement",
+                "action": "Tomas stares at the running movement without moving",
+                "sfxIds": [],
+                "emotion": "quiet shock",
+                "propIds": [],
+                "lighting": "warm window light across his cheek, soft bounce under his jaw, bright catch in his eyes",
+                "shotType": "medium-close",
+                "midground": "Tomas's face",
+                "background": "warm blurred shelves",
+                "characters": [
+                  {
+                    "pose": "still bent over the bench, frozen mid-motion",
+                    "action": "staring down at the movement, hands unmoving",
+                    "outfit": "charcoal work apron, cream rolled-sleeve shirt",
+                    "position": "centre, head and shoulders",
+                    "expression": "eyes wide, mouth slightly open, fine lines drawn tight",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "his hands holding the case, blurred",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "his face centred, the clock low in frame out of focus",
+                "dialogueIds": [],
+                "narrationIds": [
+                  "ece5eff6-b83a-42fc-adb8-7484faf3b340"
+                ],
+                "negativeSpace": {
+                  "area": "top left over the blurred shelves",
+                  "purpose": "narration"
+                },
+                "continuityRequirements": [
+                  "His hands still on the case",
+                  "No dirt or grease on the clock parts"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-c79a0226",
+              "artworkHistory": [
+                "asset-c79a0226"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-f29ab0a6",
+              "order": 4,
+              "frame": {
+                "x": 0.5075,
+                "y": 0.5075,
+                "width": 0.4625,
+                "height": 0.4625
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "insert",
+              "cameraAngle": "low",
+              "storyBeat": "Dust lifts off the bench and drifts upward",
+              "location": "lv-7a6436f4",
+              "characters": [],
+              "spec": {
+                "beat": "Dust lifts off the bench and drifts upward",
+                "action": "dust rises upward off the bench surface",
+                "sfxIds": [],
+                "emotion": "uncanny quiet",
+                "propIds": [],
+                "lighting": "warm window light catching each mote, bright and clear, no shadow pools",
+                "shotType": "insert",
+                "midground": "motes of dust turning in the air",
+                "background": "the base of the carriage clock, softly out of focus",
+                "characters": [],
+                "foreground": "the bench wood, paler and newer beside the rising dust",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "low",
+                "composition": "a low view along the bench surface with motes rising in a slow curl toward the light",
+                "dialogueIds": [],
+                "narrationIds": [
+                  "dc11e12d-f29f-43df-9a5c-f4d64bd646aa"
+                ],
+                "negativeSpace": {
+                  "area": "upper right in the clear bright air",
+                  "purpose": "narration"
+                },
+                "continuityRequirements": [
+                  "Bench appears newer and paler where the dust has lifted"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-5e4912a6",
+              "artworkHistory": [
+                "asset-5e4912a6"
+              ],
+              "dialogue": [],
+              "sfx": []
+            }
+          ]
+        },
+        {
+          "ref": "pg-4439a24b",
+          "order": 4,
+          "scene": "s-68bb5600",
+          "layoutTemplate": "four-asymmetric",
+          "width": 1600,
+          "height": 2400,
+          "purpose": "Complete the un-ageing: window heals, dead clock lives, and time closes on a remembered day.",
+          "panels": [
+            {
+              "ref": "pn-abb7ad38",
+              "order": 1,
+              "frame": {
+                "x": 0.03,
+                "y": 0.03,
+                "width": 0.94,
+                "height": 0.2745
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "wide",
+              "cameraAngle": "eye-level",
+              "storyBeat": "The crack in the tall street window seals itself from both ends",
+              "location": "lv-7a6436f4",
+              "characters": [],
+              "spec": {
+                "beat": "The crack in the tall street window seals itself from both ends",
+                "action": "the crack closes from both ends until the glass is whole",
+                "sfxIds": [],
+                "emotion": "wonder with a cold edge",
+                "propIds": [],
+                "lighting": "strong warm sun pouring through whole glass, bright ambient bounce across the shop",
+                "shotType": "wide",
+                "midground": "the tall window and its sill",
+                "background": "the pale street and morning light beyond the glass",
+                "characters": [],
+                "foreground": "corner of the bench with the open case",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "the tall window fills the upper right, glass whole and bright, faint lines converging from both ends of the old crack",
+                "dialogueIds": [],
+                "narrationIds": [
+                  "7a5e90f6-835a-44e9-98be-798f94f6805d"
+                ],
+                "negativeSpace": {
+                  "area": "lower left over the bench corner",
+                  "purpose": "narration"
+                },
+                "continuityRequirements": [
+                  "Window glass whole and unmarked after this panel"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-b51bb983",
+              "artworkHistory": [
+                "asset-b51bb983"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-2576a590",
+              "order": 2,
+              "frame": {
+                "x": 0.03,
+                "y": 0.3195,
+                "width": 0.3497,
+                "height": 0.361
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "medium",
+              "cameraAngle": "eye-level",
+              "storyBeat": "Tomas plants both hands flat on the bench and makes himself breathe",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "Tomas plants both hands flat on the bench and makes himself breathe",
+                "action": "Tomas presses both palms flat on the bench and breathes",
+                "sfxIds": [],
+                "emotion": "held-together alarm",
+                "propIds": [],
+                "lighting": "warm daylight across his shoulders, soft rim on his hair, no deep shadow",
+                "shotType": "medium",
+                "midground": "Tomas's torso and bowed head",
+                "background": "shelves of clocks blurred behind him",
+                "characters": [
+                  {
+                    "pose": "hands flat and apart on the bench, shoulders rising with a slow breath",
+                    "action": "steadying himself against the bench top",
+                    "outfit": "charcoal work apron with many small pockets, cream rolled-sleeve shirt",
+                    "position": "centre, behind the bench",
+                    "expression": "eyes closed, jaw set, breathing deliberately",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "the bench surface and his flat hands",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "Tomas centred with both hands spread on the bench in the lower third, dust motes around him",
+                "dialogueIds": [],
+                "narrationIds": [],
+                "negativeSpace": {
+                  "area": "top right above his shoulder",
+                  "purpose": "dialogue"
+                },
+                "continuityRequirements": [
+                  "Hands empty, clock left open on the bench"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-e87ce2de",
+              "artworkHistory": [
+                "asset-e87ce2de"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-9de3bda7",
+              "order": 3,
+              "frame": {
+                "x": 0.3947,
+                "y": 0.3195,
+                "width": 0.5753,
+                "height": 0.361
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "close",
+              "cameraAngle": "low",
+              "storyBeat": "The abandoned mantel clock runs again, pendulum swinging through rising dust",
+              "location": "lv-7a6436f4",
+              "characters": [],
+              "spec": {
+                "beat": "The abandoned mantel clock runs again, pendulum swinging through rising dust",
+                "action": "the mantel clock keeps perfect time after eleven dead years",
+                "sfxIds": [],
+                "emotion": "impossible reassurance",
+                "propIds": [],
+                "lighting": "warm sunlight from the window edging the clock case, clear ambient fill",
+                "shotType": "close",
+                "midground": "the mantel clock face and swinging pendulum",
+                "background": "the shelf wood and neighbouring clocks",
+                "characters": [],
+                "foreground": "dust motes crossing the lens",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "low",
+                "composition": "the mantel clock seen from below on its high shelf, pendulum mid-swing, motes drifting up past it",
+                "dialogueIds": [],
+                "narrationIds": [
+                  "cc9c6276-4350-4aa4-800f-9ca5717df179"
+                ],
+                "negativeSpace": {
+                  "area": "upper left on the shadowless wall",
+                  "purpose": "narration"
+                },
+                "continuityRequirements": [
+                  "Mantel clock on the upper shelf, wooden case, visible pendulum"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-71f4aee9",
+              "artworkHistory": [
+                "asset-71f4aee9"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-750e8268",
+              "order": 4,
+              "frame": {
+                "x": 0.03,
+                "y": 0.6955,
+                "width": 0.94,
+                "height": 0.2745
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "close",
+              "cameraAngle": "eye-level",
+              "storyBeat": "The carriage clock's small hand slides onto the quarter hour",
+              "location": "lv-7a6436f4",
+              "characters": [],
+              "spec": {
+                "beat": "The carriage clock's small hand slides onto the quarter hour",
+                "action": "the small hand creeps toward the quarter hour mark",
+                "sfxIds": [],
+                "emotion": "dread of a remembered date",
+                "propIds": [],
+                "lighting": "warm specular glint on the glass, brass warm and bright",
+                "shotType": "close",
+                "midground": "the dial and the moving small hand",
+                "background": "dark interior of the open case",
+                "characters": [],
+                "foreground": "the brass bezel and glinting glass",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "the clock face tight in frame, small hand just short of the quarter mark, a faint arc trailing it",
+                "dialogueIds": [],
+                "narrationIds": [],
+                "negativeSpace": {
+                  "area": "top right over the case interior",
+                  "purpose": "sfx"
+                },
+                "continuityRequirements": [
+                  "Small hand approaching the quarter hour on the counterclockwise dial"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-8ca4fd27",
+              "artworkHistory": [
+                "asset-8ca4fd27"
+              ],
+              "dialogue": [],
+              "sfx": []
+            }
+          ]
+        },
+        {
+          "ref": "pg-68e88efc",
+          "order": 5,
+          "scene": "s-9e56c88e",
+          "layoutTemplate": "four-asymmetric",
+          "width": 1600,
+          "height": 2400,
+          "purpose": "Show the remembered date arriving and what the backward clock is reaching toward.",
+          "panels": [
+            {
+              "ref": "pn-a6cd67f7",
+              "order": 1,
+              "frame": {
+                "x": 0.03,
+                "y": 0.03,
+                "width": 0.94,
+                "height": 0.2745
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "wide",
+              "cameraAngle": "eye-level",
+              "storyBeat": "The shop holds still in warm suspended sunlight",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "The shop holds still in warm suspended sunlight",
+                "action": "Tomas stands still in the middle of the shop",
+                "sfxIds": [],
+                "emotion": "suspended, watchful",
+                "propIds": [],
+                "lighting": "warm wide shafts of morning sun, dust lit in the air, gentle bounce filling the corners",
+                "shotType": "wide",
+                "midground": "Tomas standing between bench and door",
+                "background": "shelves of clocks and the tall whole window",
+                "characters": [
+                  {
+                    "pose": "standing upright, arms loose at his sides, half turned",
+                    "action": "looking slowly across the shop",
+                    "outfit": "charcoal work apron, cream rolled-sleeve shirt, dark trousers, brown boots",
+                    "position": "centre, standing between the bench and the back door",
+                    "expression": "alert, unsettled, watching the room",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "open carriage clock and case back on the bench",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "the shop seen whole, bench to the left, glass door to the back, dust hanging in still shafts of light",
+                "dialogueIds": [],
+                "narrationIds": [
+                  "9e8190a0-25be-4519-b1b7-2b7488bb9d46"
+                ],
+                "negativeSpace": {
+                  "area": "upper right over the shelf wall",
+                  "purpose": "narration"
+                },
+                "continuityRequirements": [
+                  "Window glass whole",
+                  "Dust airborne",
+                  "Case back open on the bench"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-34033a55",
+              "artworkHistory": [
+                "asset-34033a55"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-cbf99323",
+              "order": 2,
+              "frame": {
+                "x": 0.03,
+                "y": 0.3195,
+                "width": 0.3497,
+                "height": 0.361
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "insert",
+              "cameraAngle": "eye-level",
+              "storyBeat": "The small hand settles on the quarter mark",
+              "location": "lv-7a6436f4",
+              "characters": [],
+              "spec": {
+                "beat": "The small hand settles on the quarter mark",
+                "action": "the small hand comes to rest on the quarter hour",
+                "sfxIds": [],
+                "emotion": "an appointment kept",
+                "propIds": [],
+                "lighting": "warm glint across the glass, brass bright and clean",
+                "shotType": "insert",
+                "midground": "the dial, small hand on the quarter",
+                "background": "open case interior",
+                "characters": [],
+                "foreground": "glass face and brass bezel",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "the dial tight in frame, small hand resting exactly on the quarter, a short faint arc behind it",
+                "dialogueIds": [],
+                "narrationIds": [],
+                "negativeSpace": {
+                  "area": "lower left over the blurred case rim",
+                  "purpose": "sfx"
+                },
+                "continuityRequirements": [
+                  "Small hand exactly on the quarter mark"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-330f1da4",
+              "artworkHistory": [
+                "asset-330f1da4"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-b95fe293",
+              "order": 3,
+              "frame": {
+                "x": 0.3947,
+                "y": 0.3195,
+                "width": 0.5753,
+                "height": 0.361
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "medium",
+              "cameraAngle": "over-shoulder",
+              "storyBeat": "Tomas looks toward the shop door where two brass names glint behind the glass",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "Tomas looks toward the shop door where two brass names glint behind the glass",
+                "action": "Tomas looks at the door with two names on the glass",
+                "sfxIds": [],
+                "emotion": "recognition, held down",
+                "propIds": [],
+                "lighting": "warm light angling across the door glass, the two brass names flaring into soft unreadable gleams",
+                "shotType": "medium",
+                "midground": "the glass door with two glinting brass names out of focus",
+                "background": "the pale street beyond the glass",
+                "characters": [
+                  {
+                    "pose": "standing still, head turned toward the back door",
+                    "action": "looking at the glass door of the shop",
+                    "outfit": "charcoal apron over cream rolled-sleeve shirt",
+                    "position": "left foreground, back and shoulder to camera",
+                    "expression": "stillness in his shoulders, tension in the neck",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "Tomas's shoulder and the bench edge",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "over-shoulder",
+                "composition": "Tomas's shoulder at left, the glass door at centre right with two blurred brass name plates catching light",
+                "dialogueIds": [],
+                "narrationIds": [
+                  "43fefc51-a3db-449a-9f22-4db1cd22d611"
+                ],
+                "negativeSpace": {
+                  "area": "top right over the pale street",
+                  "purpose": "narration"
+                },
+                "continuityRequirements": [
+                  "Two brass names on the door glass shown blurred and unreadable",
+                  "Dust still hanging in the air"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-dbfda3af",
+              "artworkHistory": [
+                "asset-dbfda3af"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-d6b38cfb",
+              "order": 4,
+              "frame": {
+                "x": 0.03,
+                "y": 0.6955,
+                "width": 0.94,
+                "height": 0.2745
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "close",
+              "cameraAngle": "eye-level",
+              "storyBeat": "Tomas's face as the memory lands",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "Tomas's face as the memory lands",
+                "action": "Tomas holds his breath and looks off frame",
+                "sfxIds": [],
+                "emotion": "grief held still",
+                "propIds": [],
+                "lighting": "warm daylight on his face, soft rim along his hair, clear catchlight in both eyes",
+                "shotType": "close",
+                "midground": "his face",
+                "background": "blurred warm shop shelves",
+                "characters": [
+                  {
+                    "pose": "head lifted slightly, shoulders still",
+                    "action": "holding his breath, eyes fixed on the door off frame",
+                    "outfit": "charcoal apron collar visible at the frame edge",
+                    "position": "centre, face filling the frame",
+                    "expression": "jaw tight, eyes bright and wet at the rim, mouth pressed flat",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "soft edge of his shoulder",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "close on his face, the glass door's warm gleam reflected small in his eye",
+                "dialogueIds": [],
+                "narrationIds": [],
+                "negativeSpace": {
+                  "area": "bottom left over his shoulder",
+                  "purpose": "dialogue"
+                },
+                "continuityRequirements": [
+                  "Tomas untouched by dirt, apron clean",
+                  "No tears falling — brightness at the eye rim only"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-9c331840",
+              "artworkHistory": [
+                "asset-9c331840"
+              ],
+              "dialogue": [],
+              "sfx": []
+            }
+          ]
+        },
+        {
+          "ref": "pg-687c623e",
+          "order": 6,
+          "scene": "s-9e56c88e",
+          "layoutTemplate": "three-cinematic",
+          "width": 1600,
+          "height": 2400,
+          "purpose": "The choice itself: he could let it run, and he sees that whole.",
+          "panels": [
+            {
+              "ref": "pn-db0eb2cb",
+              "order": 1,
+              "frame": {
+                "x": 0.03,
+                "y": 0.03,
+                "width": 0.94,
+                "height": 0.1993
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "extreme-close",
+              "cameraAngle": "eye-level",
+              "storyBeat": "Tomas's eyes steady on what the clock is offering",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "Tomas's eyes steady on what the clock is offering",
+                "action": "Tomas holds his gaze steady on the clock",
+                "sfxIds": [],
+                "emotion": "resolve forming",
+                "propIds": [],
+                "lighting": "warm window light from the left, gentle bounce filling the eye sockets, no shadow cast over the gaze",
+                "shotType": "extreme-close",
+                "midground": "his eyes and the fine lines around them",
+                "background": "blurred warm tones",
+                "characters": [
+                  {
+                    "pose": "head still, gaze level",
+                    "action": "looking at the clock off frame without blinking",
+                    "outfit": "",
+                    "position": "eyes filling the frame",
+                    "expression": "deep-set grey eyes, fine lines at the corners, gaze hardening into decision",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "the soft line of his brow",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "tight on the eyes and brow, the warm shop light reflected across the iris",
+                "dialogueIds": [],
+                "narrationIds": [
+                  "c2928107-dcd2-4355-be78-4c902dc16bd6"
+                ],
+                "negativeSpace": {
+                  "area": "top right over the blurred brow line",
+                  "purpose": "narration"
+                },
+                "continuityRequirements": [
+                  "Same face and hair as all earlier panels"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-d0178492",
+              "artworkHistory": [
+                "asset-d0178492"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-6f5e788c",
+              "order": 2,
+              "frame": {
+                "x": 0.03,
+                "y": 0.2443,
+                "width": 0.94,
+                "height": 0.5114
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "full",
+              "cameraAngle": "eye-level",
+              "storyBeat": "Tomas crosses back to the bench",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "Tomas crosses back to the bench",
+                "action": "Tomas walks back toward the bench",
+                "sfxIds": [],
+                "emotion": "decisive calm",
+                "propIds": [],
+                "lighting": "warm daylight across the room, clear ambient fill, dust turning in the light shafts",
+                "shotType": "full",
+                "midground": "Tomas mid-step",
+                "background": "shelves of clock cases and the whole bright window",
+                "characters": [
+                  {
+                    "pose": "mid-step, one hand rising ahead of him",
+                    "action": "walking back to the workbench",
+                    "outfit": "charcoal work apron, cream rolled-sleeve shirt, dark trousers, brown boots",
+                    "position": "centre, moving toward the bench",
+                    "expression": "set, unhurried, deliberate",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "floorboards and the edge of the bench",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "Tomas crossing with the bench and open clock ahead of him in the lower right",
+                "dialogueIds": [],
+                "narrationIds": [
+                  "908170f4-5f08-49ef-829a-95663ff0af03"
+                ],
+                "negativeSpace": {
+                  "area": "upper left over the shelf wall",
+                  "purpose": "narration"
+                },
+                "continuityRequirements": [
+                  "Dust still airborne",
+                  "Case back open on the bench"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-47a023ed",
+              "artworkHistory": [
+                "asset-47a023ed"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-e4b3ec65",
+              "order": 3,
+              "frame": {
+                "x": 0.03,
+                "y": 0.7707,
+                "width": 0.94,
+                "height": 0.1993
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "close",
+              "cameraAngle": "eye-level",
+              "storyBeat": "His hand hovers open above the running movement",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "His hand hovers open above the running movement",
+                "action": "Tomas holds his spread hand over the open movement",
+                "sfxIds": [],
+                "emotion": "held decision",
+                "propIds": [],
+                "lighting": "warm light across the back of his hand, soft glow inside the case, brass bright",
+                "shotType": "close",
+                "midground": "the carriage clock's exposed movement",
+                "background": "bench wood and the pushed-aside case back",
+                "characters": [
+                  {
+                    "pose": "hand open, fingers spread, trembling slightly",
+                    "action": "holding his hand above the open clock case",
+                    "outfit": "cream sleeve rolled to the elbow",
+                    "position": "hand entering from the right",
+                    "expression": "",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "his open hand and rolled sleeve",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "the open case low centre, his hovering hand filling the upper half, fingers spread wide",
+                "dialogueIds": [],
+                "narrationIds": [
+                  "ca3477c7-8d77-41b1-84e6-9ff6e6cab98a"
+                ],
+                "negativeSpace": {
+                  "area": "top left above his wrist",
+                  "purpose": "narration"
+                },
+                "continuityRequirements": [
+                  "Hand has not yet touched the balance wheel",
+                  "Escapement still turning in reverse"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-d3e5a5e0",
+              "artworkHistory": [
+                "asset-d3e5a5e0"
+              ],
+              "dialogue": [],
+              "sfx": []
+            }
+          ]
+        },
+        {
+          "ref": "pg-80ce6dcf",
+          "order": 7,
+          "scene": "s-7b6d6b1a",
+          "layoutTemplate": "four-grid",
+          "width": 1600,
+          "height": 2400,
+          "purpose": "The refusal itself and the room snapping back to its proper age.",
+          "panels": [
+            {
+              "ref": "pn-91851684",
+              "order": 1,
+              "frame": {
+                "x": 0.03,
+                "y": 0.03,
+                "width": 0.4625,
+                "height": 0.4625
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "wide",
+              "cameraAngle": "eye-level",
+              "storyBeat": "Tomas stands over the bench with his hand inside the open case",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "Tomas stands over the bench with his hand inside the open case",
+                "action": "Tomas reaches into the open case",
+                "sfxIds": [],
+                "emotion": "quiet resolve",
+                "propIds": [],
+                "lighting": "warm clear daylight, dust lit in still shafts, gentle rim on his shoulders",
+                "shotType": "wide",
+                "midground": "Tomas with his hand in the clock case",
+                "background": "clock shelves and the whole bright window",
+                "characters": [
+                  {
+                    "pose": "standing square, one hand down inside the open case",
+                    "action": "reaching into the open clock case",
+                    "outfit": "charcoal work apron, cream rolled-sleeve shirt, dark trousers",
+                    "position": "centre right at the bench",
+                    "expression": "set, eyes on the movement",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "bench edge and laid-down screwdriver",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "the shop whole, bench across the lower frame, Tomas planted at it, dust hanging still in the light",
+                "dialogueIds": [],
+                "narrationIds": [],
+                "negativeSpace": {
+                  "area": "upper left over the shelves",
+                  "purpose": "narration"
+                },
+                "continuityRequirements": [
+                  "Window glass whole at the start of this panel",
+                  "Dust still airborne"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-c12a48af",
+              "artworkHistory": [
+                "asset-c12a48af"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-dcae27e6",
+              "order": 2,
+              "frame": {
+                "x": 0.5075,
+                "y": 0.03,
+                "width": 0.4625,
+                "height": 0.4625
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "extreme-close",
+              "cameraAngle": "eye-level",
+              "storyBeat": "One fingertip pins the balance wheel still",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "One fingertip pins the balance wheel still",
+                "action": "Tomas presses his fingertip down and stops the balance wheel",
+                "sfxIds": [],
+                "emotion": "finality",
+                "propIds": [],
+                "lighting": "warm raking light on the brass, clean highlight on his fingernail",
+                "shotType": "extreme-close",
+                "midground": "the frozen balance wheel",
+                "background": "the dark of the open case",
+                "characters": [
+                  {
+                    "pose": "forefinger pressed flat on the balance wheel",
+                    "action": "holding the balance wheel motionless",
+                    "outfit": "cream sleeve cuff at the frame edge",
+                    "position": "fingertip entering from the left",
+                    "expression": "",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "his fingertip and the glass-bright brass",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "the balance wheel and escapement compressed under one fingertip at centre, brass teeth halted mid-turn",
+                "dialogueIds": [],
+                "narrationIds": [],
+                "negativeSpace": {
+                  "area": "upper right over the case interior",
+                  "purpose": "sfx"
+                },
+                "continuityRequirements": [
+                  "Balance wheel motionless from this panel onward"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-6a7dd637",
+              "artworkHistory": [
+                "asset-6a7dd637"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-51d9ac06",
+              "order": 3,
+              "frame": {
+                "x": 0.03,
+                "y": 0.5075,
+                "width": 0.4625,
+                "height": 0.4625
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "wide",
+              "cameraAngle": "eye-level",
+              "storyBeat": "The window crack snaps back open as the dust falls",
+              "location": "lv-7a6436f4",
+              "characters": [],
+              "spec": {
+                "beat": "The window crack snaps back open as the dust falls",
+                "action": "the hairline crack reappears across the window glass",
+                "sfxIds": [],
+                "emotion": "the room settling back",
+                "propIds": [],
+                "lighting": "warm daylight through the glass, clear and honest, no gloom",
+                "shotType": "wide",
+                "midground": "the tall window and its returning hairline crack",
+                "background": "the pale street beyond the glass",
+                "characters": [],
+                "foreground": "falling motes crossing the lens",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "the tall window with the hairline crack returning from both ends, motes raining down across the frame",
+                "dialogueIds": [],
+                "narrationIds": [
+                  "f11a60ce-b8c6-426f-9ef9-4aa8b0fbafbe"
+                ],
+                "negativeSpace": {
+                  "area": "lower left over the bench corner",
+                  "purpose": "narration"
+                },
+                "continuityRequirements": [
+                  "Crack identical in shape to its earlier appearance",
+                  "Dust falling downward"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-a1c5a09d",
+              "artworkHistory": [
+                "asset-a1c5a09d"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-756400ee",
+              "order": 4,
+              "frame": {
+                "x": 0.5075,
+                "y": 0.5075,
+                "width": 0.4625,
+                "height": 0.4625
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "close",
+              "cameraAngle": "eye-level",
+              "storyBeat": "Tomas exhales, hand still resting on the silenced clock",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "Tomas exhales, hand still resting on the silenced clock",
+                "action": "Tomas exhales and looks at the silenced clock",
+                "sfxIds": [],
+                "emotion": "exhausted relief",
+                "propIds": [],
+                "lighting": "warm noon-ward light from the window across his cheek, easy ambient fill",
+                "shotType": "close",
+                "midground": "Tomas's face",
+                "background": "warm blurred shelves",
+                "characters": [
+                  {
+                    "pose": "head lowered, shoulders dropping with the exhale",
+                    "action": "breathing out over the clock",
+                    "outfit": "charcoal work apron over cream rolled-sleeve shirt",
+                    "position": "centre, head and shoulders",
+                    "expression": "mouth softening, eyes steady again, lines easing",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "the still clock case at the frame edge",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "his face in the upper half, the silent clock low in the frame",
+                "dialogueIds": [],
+                "narrationIds": [],
+                "negativeSpace": {
+                  "area": "top left over the blurred shelves",
+                  "purpose": "dialogue"
+                },
+                "continuityRequirements": [
+                  "Dust settled back on the bench",
+                  "Mantel clock stopped on its shelf"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-2877a350",
+              "artworkHistory": [
+                "asset-2877a350"
+              ],
+              "dialogue": [],
+              "sfx": []
+            }
+          ]
+        },
+        {
+          "ref": "pg-277f68d7",
+          "order": 8,
+          "scene": "s-7b6d6b1a",
+          "layoutTemplate": "two-small-large",
+          "width": 1600,
+          "height": 2400,
+          "purpose": "Land the rule and close the chapter on the shop exactly as old as it was.",
+          "panels": [
+            {
+              "ref": "pn-1d9089fd",
+              "order": 1,
+              "frame": {
+                "x": 0.03,
+                "y": 0.03,
+                "width": 0.4625,
+                "height": 0.3685
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "close",
+              "cameraAngle": "eye-level",
+              "storyBeat": "Tomas says no to the clock, out loud, to no one",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "Tomas says no to the clock, out loud, to no one",
+                "action": "Tomas speaks the refusal out loud",
+                "sfxIds": [],
+                "emotion": "shaken but certain",
+                "propIds": [],
+                "lighting": "warm window light on his face, clear catchlights, soft ambient bounce",
+                "shotType": "close",
+                "midground": "Tomas's face",
+                "background": "warm blurred clock shelves",
+                "characters": [
+                  {
+                    "pose": "head lifted, chin slightly forward",
+                    "action": "speaking to the empty shop",
+                    "outfit": "charcoal apron collar at the frame edge",
+                    "position": "centre, face filling the frame",
+                    "expression": "mouth open on the word, voice shaking, eyes bright",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "the closed-in edge of his shoulder",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "his face centred, the crowded shelves soft behind him",
+                "dialogueIds": [],
+                "narrationIds": [],
+                "negativeSpace": {
+                  "area": "top left over the pale wall",
+                  "purpose": "dialogue"
+                },
+                "continuityRequirements": [
+                  "Clock silent on the bench",
+                  "Dust settled"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-2c99608f",
+              "artworkHistory": [
+                "asset-2c99608f"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-95fd77e1",
+              "order": 2,
+              "frame": {
+                "x": 0.5075,
+                "y": 0.03,
+                "width": 0.4625,
+                "height": 0.3685
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "medium",
+              "cameraAngle": "eye-level",
+              "storyBeat": "Tomas straightens at the bench and states the rule",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "Tomas straightens at the bench and states the rule",
+                "action": "Tomas stands up straight with his hand on the clock",
+                "sfxIds": [],
+                "emotion": "resolute",
+                "propIds": [],
+                "lighting": "warm midday light along his shoulders, soft bounce off the bench, brass clock cases glinting",
+                "shotType": "medium",
+                "midground": "Tomas upright at the bench",
+                "background": "shelves of ordinary clocks and the cracked window",
+                "characters": [
+                  {
+                    "pose": "standing tall, one hand flat on the clock case, the other at his side",
+                    "action": "holding his hand on the silent clock while he speaks",
+                    "outfit": "charcoal work apron with many small pockets, cream rolled-sleeve shirt, dark trousers",
+                    "position": "centre right, upright behind the bench",
+                    "expression": "chin up, jaw firm, mouth steady",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "the open clock case under his palm",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "Tomas centred in the upper two thirds, the bench and silent clock across the bottom",
+                "dialogueIds": [],
+                "narrationIds": [],
+                "negativeSpace": {
+                  "area": "top right above his shoulder",
+                  "purpose": "dialogue"
+                },
+                "continuityRequirements": [
+                  "Case back still open, movement stopped",
+                  "Window crack present"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-2275414d",
+              "artworkHistory": [
+                "asset-2275414d"
+              ],
+              "dialogue": [],
+              "sfx": []
+            },
+            {
+              "ref": "pn-40dc47f3",
+              "order": 3,
+              "frame": {
+                "x": 0.03,
+                "y": 0.4135,
+                "width": 0.94,
+                "height": 0.5565
+              },
+              "imageTransform": {
+                "scale": 1,
+                "focalX": 0.5,
+                "focalY": 0.5
+              },
+              "shotType": "wide",
+              "cameraAngle": "eye-level",
+              "storyBeat": "The shop, exactly as old as it had been",
+              "location": "lv-7a6436f4",
+              "characters": [
+                "cv-1a66efc1"
+              ],
+              "spec": {
+                "beat": "The shop, exactly as old as it had been",
+                "action": "Tomas stands quietly over the stopped carriage clock",
+                "sfxIds": [],
+                "emotion": "ordinary Tuesday again",
+                "propIds": [],
+                "lighting": "warm settled daylight through the crack-mended window, dust settled and still, even ambient fill across every shelf",
+                "shotType": "wide",
+                "midground": "Tomas standing at the bench",
+                "background": "crowded clock shelves, the tall cracked window, the glass door with two blurred brass names",
+                "characters": [
+                  {
+                    "pose": "standing, both hands resting on the bench, shoulders squared",
+                    "action": "looking down at the silent carriage clock",
+                    "outfit": "charcoal work apron over cream rolled-sleeve shirt, dark trousers, brown boots",
+                    "position": "right of centre at the long workbench",
+                    "expression": "calm, settled, a little tired around the eyes",
+                    "characterId": "e17821bb-f63c-408d-9886-653e966bb765"
+                  }
+                ],
+                "foreground": "bench edge with the screwdriver and the open case back",
+                "locationId": "07a2f95e-c31d-4138-b2e4-da57800db171",
+                "cameraAngle": "eye-level",
+                "composition": "the shop seen whole, workbench running across the lower third, Tomas right of centre, shelves of quiet clocks filling the walls",
+                "dialogueIds": [],
+                "narrationIds": [
+                  "b77549e8-c8a4-42ba-bb12-f08e0688ca9f"
+                ],
+                "negativeSpace": {
+                  "area": "lower right on the bare bench wood",
+                  "purpose": "narration"
+                },
+                "continuityRequirements": [
+                  "Carriage clock silent with case back open and hands frozen short of the quarter hour",
+                  "Hairline crack back in the window",
+                  "Mantel clock stopped on its shelf",
+                  "Dust settled on the bench"
+                ]
+              },
+              "promptOverride": null,
+              "artwork": "asset-dd3e80c8",
+              "artworkHistory": [
+                "asset-dd3e80c8"
+              ],
+              "dialogue": [],
+              "sfx": []
+            }
+          ]
+        }
+      ],
+      "narration": [
+        {
+          "language": "en",
+          "text": "Tuesday morning at Halloway and Son Clock Repair, and the shop is doing what it always does: breathing dust, ticking softly, waiting.",
+          "panel": "pn-178cab61",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "Tuesday morning at Halloway and Son Clock Repair, and the shop is doing what it always does: breathing dust, ticking softly, waiting.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-00315c8f"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "The parcel on the counter holds one carriage clock and nothing else. No note, no name, no return address, just brown paper and a small brass thing inside it.",
+          "panel": "pn-fe121611",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "The parcel on the counter holds one carriage clock and nothing else. No note, no name, no return address, just brown paper and a small brass thing inside it.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-b331dd49"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "He sets it on the bench and steps back. It ticks. Perfectly ordinary, perfectly steady, and completely alone on the scarred wood.",
+          "panel": "pn-d47255a8",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "He sets it on the bench and steps back. It ticks. Perfectly ordinary, perfectly steady, and completely alone on the scarred wood.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-eee0c1c9"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "Then he hears it properly. The tick is going the wrong way, counterclockwise, a second hand crawling backward through the morning.",
+          "panel": "pn-f09260d4",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "Then he hears it properly. The tick is going the wrong way, counterclockwise, a second hand crawling backward through the morning.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-40ebe707"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "Tomas leans in until his ear is nearly touching the case. Four thousand clocks behind him, and not one of them ever sounded like this.",
+          "panel": "pn-f8d584b3",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "Tomas leans in until his ear is nearly touching the case. Four thousand clocks behind him, and not one of them ever sounded like this.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-bcd42a38"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "Curiosity wins. He picks up his slimmest screwdriver and works the case-back screws loose, one turn at a time, careful as a man defusing something.",
+          "panel": "pn-5e7130e5",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "Curiosity wins. He picks up his slimmest screwdriver and works the case-back screws loose, one turn at a time, careful as a man defusing something.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-d0f86e6f"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "The screwdriver clicks down on the bench. Fingers hook under the case back, and he pauses, because whatever is in there is still ticking wrong.",
+          "panel": "pn-0b280b9e",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "The screwdriver clicks down on the bench. Fingers hook under the case back, and he pauses, because whatever is in there is still ticking wrong.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-e37f01b3"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "He bends over the open movement, close enough that his breath fogs the brass, and looks at the one thing he has spent a lifetime understanding.",
+          "panel": "pn-278dd6b9",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "He bends over the open movement, close enough that his breath fogs the brass, and looks at the one thing he has spent a lifetime understanding.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-d1bed199"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "The escapement is running backward. Teeth that should advance are retreating, patient and precise, as if time itself had learned to walk in reverse.",
+          "panel": "pn-a625d8fc",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "The escapement is running backward. Teeth that should advance are retreating, patient and precise, as if time itself had learned to walk in reverse.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-04b52b4d"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "Every pivot oiled, every plate spotless, not a speck of dust anywhere. Beautiful work, Tomas thinks, and then the cold goes down his spine. He didn't do this.",
+          "panel": "pn-382ecf65",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "Every pivot oiled, every plate spotless, not a speck of dust anywhere. Beautiful work, Tomas thinks, and then the cold goes down his spine. He didn't do this.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-ae1767f8"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "Dust lifts off the bench in front of him. Not settling, rising, drifting upward like snow inside a shaken glass globe, and the wood beneath it looks pale and new.",
+          "panel": "pn-f29ab0a6",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "Dust lifts off the bench in front of him. Not settling, rising, drifting upward like snow inside a shaken glass globe, and the wood beneath it looks pale and new.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-8d5186dd"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "Across the shop, the long crack in the street window draws itself closed from both ends, glass knitting together until the pane is whole and clean again.",
+          "panel": "pn-abb7ad38",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "Across the shop, the long crack in the street window draws itself closed from both ends, glass knitting together until the pane is whole and clean again.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-209ab1c2"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "Tomas plants both palms flat on the bench and makes himself breathe. In, out. The room is doing something to his shop, and he has no word for it.",
+          "panel": "pn-2576a590",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "Tomas plants both palms flat on the bench and makes himself breathe. In, out. The room is doing something to his shop, and he has no word for it.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-e2dc0376"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "On the shelf, a mantel clock he abandoned eleven years ago clears its throat. Its pendulum swings through the rising dust, and it begins to keep perfect time.",
+          "panel": "pn-9de3bda7",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "On the shelf, a mantel clock he abandoned eleven years ago clears its throat. Its pendulum swings through the rising dust, and it begins to keep perfect time.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-09c390cf"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "The carriage clock's small hand slides onto the quarter mark. It stops there, waiting, as if it knows exactly what it has found.",
+          "panel": "pn-750e8268",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "The carriage clock's small hand slides onto the quarter mark. It stops there, waiting, as if it knows exactly what it has found.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-5d451378"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "Everything goes still in a warm, suspended sunlight that doesn't come from any window he can find.",
+          "panel": "pn-a6cd67f7",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "Everything goes still in a warm, suspended sunlight that doesn't come from any window he can find.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-6db4b762"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "The hand settles. Quarter past, on a Tuesday eleven years ago, and Tomas knows the date before he can even finish the thought.",
+          "panel": "pn-cbf99323",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "The hand settles. Quarter past, on a Tuesday eleven years ago, and Tomas knows the date before he can even finish the thought.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-48f177a6"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "He turns toward the door, where two brass names glint behind the glass, both of them, side by side, the way they used to be.",
+          "panel": "pn-b95fe293",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "He turns toward the door, where two brass names glint behind the glass, both of them, side by side, the way they used to be.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-76e9d359"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "The memory lands like a dropped weight: a Tuesday with two names on the door, and someone at the bench beside him who isn't there anymore.",
+          "panel": "pn-d6b38cfb",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "The memory lands like a dropped weight: a Tuesday with two names on the door, and someone at the bench beside him who isn't there anymore.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-20f15c3b"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "His eyes go steady. This is what the clock is offering, not a repair, not a curiosity. A door back to the morning before everything went wrong.",
+          "panel": "pn-db0eb2cb",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "His eyes go steady. This is what the clock is offering, not a repair, not a curiosity. A door back to the morning before everything went wrong.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-2fdc6bfb"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "He crosses back to the bench. Slow steps, no hurry, because he already knows the shape of his answer.",
+          "panel": "pn-6f5e788c",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "He crosses back to the bench. Slow steps, no hurry, because he already knows the shape of his answer.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-f948960d"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "One hand hovers open above the running movement, close enough to feel the little machine breathing, sixteen thousand beats an hour, all of them backward.",
+          "panel": "pn-e4b3ec65",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "One hand hovers open above the running movement, close enough to feel the little machine breathing, sixteen thousand beats an hour, all of them backward.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-94dfbbfb"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "He stands over the bench with his hand inside the open case, and the shop holds its breath around him, waiting to see which man he is going to be.",
+          "panel": "pn-91851684",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "He stands over the bench with his hand inside the open case, and the shop holds its breath around him, waiting to see which man he is going to be.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-009a61a9"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "One fingertip comes down on the balance wheel and pins it still. The ticking stops. The quiet is enormous.",
+          "panel": "pn-dcae27e6",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "One fingertip comes down on the balance wheel and pins it still. The ticking stops. The quiet is enormous.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-f8baa77e"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "The window crack snaps back open. Dust drops out of the air and settles exactly where it belonged, and the pale new wood goes old again.",
+          "panel": "pn-51d9ac06",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "The window crack snaps back open. Dust drops out of the air and settles exactly where it belonged, and the pale new wood goes old again.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-a4e47b05"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "Tomas exhales, his hand still resting on the silenced clock. He doesn't move it away. He just stands there, letting the ordinary noise of the shop come back.",
+          "panel": "pn-756400ee",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "Tomas exhales, his hand still resting on the silenced clock. He doesn't move it away. He just stands there, letting the ordinary noise of the shop come back.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-3b3f25ea"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "Then he says it out loud, to nobody. No. And his voice shakes, but it does not break.",
+          "panel": "pn-1d9089fd",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "Then he says it out loud, to nobody. No. And his voice shakes, but it does not break.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-04181132"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "He straightens at the bench and states the rule he has lived by since he was a boy. We go forward. That is the entire job.",
+          "panel": "pn-95fd77e1",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "He straightens at the bench and states the rule he has lived by since he was a boy. We go forward. That is the entire job.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-982a4126"
+            }
+          ]
+        },
+        {
+          "language": "en",
+          "text": "The shop is exactly as old as it was, cracked glass, dust on the sill, one name on the door. And whatever sent that clock now knows his answer.",
+          "panel": "pn-40dc47f3",
+          "showOnPage": false,
+          "box": null,
+          "segments": [
+            {
+              "text": "The shop is exactly as old as it was, cracked glass, dust on the sill, one name on the door. And whatever sent that clock now knows his answer.",
+              "voice": null,
+              "speed": null,
+              "audio": "asset-5ec49c8b"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "asset-8dcb5f86": {
+      "path": "characters/Tomas_Halloway/asset-8dcb5f86.png",
+      "type": "character_reference",
+      "mimeType": "image/png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "5af98e9e53bbf6ff23b673bc4bcfe1b69e4fec83d50ac31cbfeddc3c98fa41b0",
+      "metadata": {}
+    },
+    "asset-5ec7dee5": {
+      "path": "locations/Halloway_Son_Clock_Repair/asset-5ec7dee5.png",
+      "type": "location_reference",
+      "mimeType": "image/png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "61efeb342754770993b7d9d7c7dbfb87be27838d33a4ff68e7aac90c366ba811",
+      "metadata": {}
+    },
+    "asset-bdb26549": {
+      "path": "panels/asset-bdb26549.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 2048,
+      "height": 1152,
+      "sha256": "0d48da4441c2b6127257a1968e8e9141e6323739774f97343f06d294cba6bec2",
+      "metadata": {}
+    },
+    "asset-7d3e5ee6": {
+      "path": "panels/asset-7d3e5ee6.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "54d57a454dc85fc66da4a23802def0fe28d81f0211cd087d3d8653a7778cdf9c",
+      "metadata": {}
+    },
+    "asset-45221f0a": {
+      "path": "panels/asset-45221f0a.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1408,
+      "height": 1408,
+      "sha256": "585b9b7f6a9c1974a20d2ac390d36392ed07be003cd57d7ae32b1c69856e33b6",
+      "metadata": {}
+    },
+    "asset-ab1f45d8": {
+      "path": "panels/asset-ab1f45d8.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 2048,
+      "height": 1152,
+      "sha256": "fdfd6154e0cc8cbbb549d105b6c41290b95cf47a3c3d41251b649de5e324933d",
+      "metadata": {}
+    },
+    "asset-aa7ead39": {
+      "path": "panels/asset-aa7ead39.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1408,
+      "height": 1408,
+      "sha256": "8cfc0c93d0dcaa7b20df39705df3afac0d1bc3d725e29d6f5b0c42c18619ee30",
+      "metadata": {}
+    },
+    "asset-87b36d42": {
+      "path": "panels/asset-87b36d42.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1408,
+      "height": 1408,
+      "sha256": "8e5122f84ae590e01a9a293ceebdda1f6dc30813f360b2e7fcfb8c3626fc9332",
+      "metadata": {}
+    },
+    "asset-47b981ce": {
+      "path": "panels/asset-47b981ce.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1408,
+      "height": 1408,
+      "sha256": "0973ab1f1ebdcb7515e03edc6a97f1179193ec69ed9496933627ff5d3626c1c2",
+      "metadata": {}
+    },
+    "asset-3998c639": {
+      "path": "panels/asset-3998c639.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "bb7d9e4cd9f4690c0ae8f53fb665734bc6a770640fbc176e55a2813ff08349f0",
+      "metadata": {}
+    },
+    "asset-203718d9": {
+      "path": "panels/asset-203718d9.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "888d687725d41302f1499843f42187651fc015b24bfd80f001e236bb2a51f326",
+      "metadata": {}
+    },
+    "asset-c79a0226": {
+      "path": "panels/asset-c79a0226.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "7787088a1cc6bc9f8c09f18ed38e2d19cf31e00cd494d287b354f13290d7de5d",
+      "metadata": {}
+    },
+    "asset-5e4912a6": {
+      "path": "panels/asset-5e4912a6.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "4c285b0c6fa8eb109064997563fae5ab4af0c5e412d05eacc78fe0922178f2ae",
+      "metadata": {}
+    },
+    "asset-b51bb983": {
+      "path": "panels/asset-b51bb983.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 2048,
+      "height": 1152,
+      "sha256": "2310ae1331d9971de8f8227035b9749110e97e2c9fc7a4f7154d58060d65a8c7",
+      "metadata": {}
+    },
+    "asset-e87ce2de": {
+      "path": "panels/asset-e87ce2de.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "1c63e2516d0289518eb982b5bd98529e682785a8e40301c222367728cdde2965",
+      "metadata": {}
+    },
+    "asset-71f4aee9": {
+      "path": "panels/asset-71f4aee9.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1408,
+      "height": 1408,
+      "sha256": "6387b66f1c7305362224edc9ffe81fca04e8209c00655cdac86eb3cca8b34995",
+      "metadata": {}
+    },
+    "asset-8ca4fd27": {
+      "path": "panels/asset-8ca4fd27.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 2048,
+      "height": 1152,
+      "sha256": "f3a7707c756187ed78c073a275742051e5802283e13f97e298603b20ade9289b",
+      "metadata": {}
+    },
+    "asset-34033a55": {
+      "path": "panels/asset-34033a55.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 2048,
+      "height": 1152,
+      "sha256": "469d502b37c17a0d0478cdd0af678b0364ef0eaa36c948ed3d44eb959a8a11b5",
+      "metadata": {}
+    },
+    "asset-330f1da4": {
+      "path": "panels/asset-330f1da4.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "c16d707696497eb5686074892d6b334b28c777f2255913ced410fe6692333b61",
+      "metadata": {}
+    },
+    "asset-dbfda3af": {
+      "path": "panels/asset-dbfda3af.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1408,
+      "height": 1408,
+      "sha256": "63fe58e8cd800537e0b620cacc93dae5946a8fdbb65a88b20e18a172fd8ca99c",
+      "metadata": {}
+    },
+    "asset-9c331840": {
+      "path": "panels/asset-9c331840.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 2048,
+      "height": 1152,
+      "sha256": "1570d469dcf0127873f14687ab552c91609e07a22911d5af90773d75ed0c6ccc",
+      "metadata": {}
+    },
+    "asset-d0178492": {
+      "path": "panels/asset-d0178492.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 2048,
+      "height": 1152,
+      "sha256": "a89c134bd044fb1cfbb8e44abe41fdbcc4666ef33a6eb90fe27cecf053495f86",
+      "metadata": {}
+    },
+    "asset-47a023ed": {
+      "path": "panels/asset-47a023ed.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c6f4fe260a7b984f09cf6cecd9f79205708e23e3fd66a5ba9e9a2dcaabd11cbf",
+      "metadata": {}
+    },
+    "asset-d3e5a5e0": {
+      "path": "panels/asset-d3e5a5e0.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 2048,
+      "height": 1152,
+      "sha256": "5d81be27d4ce220f0eb45e141a6c569f31eee423fbd60b57eeaac89b0aef82b1",
+      "metadata": {}
+    },
+    "asset-c12a48af": {
+      "path": "panels/asset-c12a48af.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "08a01aa69cbb6c60d6783d6f009b9f7528c9cd2b7c88a137b36bb5cec3fbf46b",
+      "metadata": {}
+    },
+    "asset-6a7dd637": {
+      "path": "panels/asset-6a7dd637.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "1de7b2ff7de1bfb4dce404cf75857db28b09ed2bc5b2c8e43b8c18a1ea660a19",
+      "metadata": {}
+    },
+    "asset-a1c5a09d": {
+      "path": "panels/asset-a1c5a09d.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "d4d15903d1e91db5a53390c267bbf2c063b64d5f194963e35da7ac56e5b7288a",
+      "metadata": {}
+    },
+    "asset-2877a350": {
+      "path": "panels/asset-2877a350.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "cbcc2cb788f5a537d18665c78804cb6bb1cebec3207d214bef4677caa0d8be60",
+      "metadata": {}
+    },
+    "asset-2c99608f": {
+      "path": "panels/asset-2c99608f.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1408,
+      "height": 1408,
+      "sha256": "9b7d992a0d6f3e7e0d548993b5e0b984361f343d029c5d354ee635123727ef25",
+      "metadata": {}
+    },
+    "asset-2275414d": {
+      "path": "panels/asset-2275414d.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1408,
+      "height": 1408,
+      "sha256": "91d7a8165ab12413fad37a03077959ee023c34bc6badf84a016b2e597e8a7bdd",
+      "metadata": {}
+    },
+    "asset-dd3e80c8": {
+      "path": "panels/asset-dd3e80c8.png",
+      "type": "panel_art",
+      "mimeType": "image/png",
+      "width": 1408,
+      "height": 1408,
+      "sha256": "ae9c0b7f077712b91c1bb39ad0693fc4a538622dca6ddc4c8e2c8417e97b3aba",
+      "metadata": {}
+    },
+    "asset-00315c8f": {
+      "path": "audio/asset-00315c8f.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "3e69c5569ec728d9a82070e22b0771982eb131635065f93083efce995cba4227",
+      "metadata": {}
+    },
+    "asset-b331dd49": {
+      "path": "audio/asset-b331dd49.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "a7cde2903efaafd79a06082414c042b83c67e5129afe95d0cc43248a1c4f3166",
+      "metadata": {}
+    },
+    "asset-eee0c1c9": {
+      "path": "audio/asset-eee0c1c9.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "f741ad00d3d605f5420fd291d980d979ee59950c89ec6d81d294d62dd6491e3d",
+      "metadata": {}
+    },
+    "asset-40ebe707": {
+      "path": "audio/asset-40ebe707.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "209c225caf052b6ae0df90d2436cd21986edbc39ee445476bb817c4b34882faa",
+      "metadata": {}
+    },
+    "asset-bcd42a38": {
+      "path": "audio/asset-bcd42a38.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "c2999825c55de6de1790a03e5c33068996132c724fd1024d5bad0b0437bb4eb1",
+      "metadata": {}
+    },
+    "asset-d0f86e6f": {
+      "path": "audio/asset-d0f86e6f.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "84f0ff4857e67f633fc40ce9d5f340ca5f3ec3100e25d6393cc12f7e50b74316",
+      "metadata": {}
+    },
+    "asset-e37f01b3": {
+      "path": "audio/asset-e37f01b3.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "10d16697ded17ea336348aed4c9b77be643baece6e0c6f3b1883244df8d5a83b",
+      "metadata": {}
+    },
+    "asset-d1bed199": {
+      "path": "audio/asset-d1bed199.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "ac64d5a4da1013fa07a08c886455e1a1e5395872c8d3202751b63bcd4ea382b7",
+      "metadata": {}
+    },
+    "asset-04b52b4d": {
+      "path": "audio/asset-04b52b4d.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "60bb45cb18e09135aacc93268cbb8833a961f2875daa6d6d581ea1870b915f70",
+      "metadata": {}
+    },
+    "asset-ae1767f8": {
+      "path": "audio/asset-ae1767f8.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "40dd020fdf9b6ee317e440b221c907909d6e8088ed476c7eb4a9dd0650d03184",
+      "metadata": {}
+    },
+    "asset-8d5186dd": {
+      "path": "audio/asset-8d5186dd.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "0bc63be6cf4ac9a71e16702d625d2824065e191352cab4e041499e527e774a44",
+      "metadata": {}
+    },
+    "asset-209ab1c2": {
+      "path": "audio/asset-209ab1c2.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "bd5697453b7d6c2e26e5d4d6717e49b79b8c391bab8c8e1bd90d48d32f7f88c7",
+      "metadata": {}
+    },
+    "asset-e2dc0376": {
+      "path": "audio/asset-e2dc0376.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "11c220c6fa0306df5484e4cf6af0fc8042a012f659292077000a927b7d150e38",
+      "metadata": {}
+    },
+    "asset-09c390cf": {
+      "path": "audio/asset-09c390cf.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "46369446a2f689defa716197ce4fe55e6ff84c86c647e2b793978bae87b7b527",
+      "metadata": {}
+    },
+    "asset-5d451378": {
+      "path": "audio/asset-5d451378.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "c7d41d329e68c39fb0562e14e5d8e8793456f7cb7ac5cd5f6987419a32f4b483",
+      "metadata": {}
+    },
+    "asset-6db4b762": {
+      "path": "audio/asset-6db4b762.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "a76fbcd37ef18147cacded045bb7aa93f8ec4b01c5729aea6796240d3ebfce82",
+      "metadata": {}
+    },
+    "asset-48f177a6": {
+      "path": "audio/asset-48f177a6.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "7f012f909d14a602b45c17bfa2f2171aac34b0fbf95a8daaaaee14ae298763aa",
+      "metadata": {}
+    },
+    "asset-76e9d359": {
+      "path": "audio/asset-76e9d359.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "ed5e76df2e9a33c15967117d2b575734b4d5b8d64937ec5bfa6c7134692e902e",
+      "metadata": {}
+    },
+    "asset-20f15c3b": {
+      "path": "audio/asset-20f15c3b.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "7a5bb9c09e7b2449588a8dd40fe4619c35d6497761bd0bfb09f54edbf56e19f7",
+      "metadata": {}
+    },
+    "asset-2fdc6bfb": {
+      "path": "audio/asset-2fdc6bfb.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "92357fe37abcbb29963a9bf0f08e30e8d69a480b9582a9ec8d6cad94998ed798",
+      "metadata": {}
+    },
+    "asset-f948960d": {
+      "path": "audio/asset-f948960d.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "3538cab58d8f45b39f2ef05ed7ff87c055a6a9c7e24359c0dacb760077b1f165",
+      "metadata": {}
+    },
+    "asset-94dfbbfb": {
+      "path": "audio/asset-94dfbbfb.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "8fe3093d9488305dc7bdb818c8a60e248314ca225e4b314d481e49230073f47d",
+      "metadata": {}
+    },
+    "asset-009a61a9": {
+      "path": "audio/asset-009a61a9.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "c712899c71755aa1d3e69a206c55a40c829af3dde5de8c7037bc3cceae728a45",
+      "metadata": {}
+    },
+    "asset-f8baa77e": {
+      "path": "audio/asset-f8baa77e.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "74dcb8b94a3264d89b80f0b941a8c9be497de3cb7d0b38745712333b432bca57",
+      "metadata": {}
+    },
+    "asset-a4e47b05": {
+      "path": "audio/asset-a4e47b05.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "6b911bc42659e1752871d73e5b22e1871af1e2c88d7fca5fbfe094f53616fea0",
+      "metadata": {}
+    },
+    "asset-3b3f25ea": {
+      "path": "audio/asset-3b3f25ea.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "e3dd5785aa705e67523c1352a918dff9943b0076f11060dd0c35b9b1e38d8f66",
+      "metadata": {}
+    },
+    "asset-04181132": {
+      "path": "audio/asset-04181132.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "ac8f04f7c4fac937622b953b99cd6638ef0f4f12b044120553007479295f6b26",
+      "metadata": {}
+    },
+    "asset-982a4126": {
+      "path": "audio/asset-982a4126.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "d0e2b8cdc72cfa69127804835434be2b2ed262a9cab7256856ed1a9174d8f1b4",
+      "metadata": {}
+    },
+    "asset-5ec49c8b": {
+      "path": "audio/asset-5ec49c8b.wav",
+      "type": "audio",
+      "mimeType": "audio/wav",
+      "width": null,
+      "height": null,
+      "sha256": "cc6e677b63764e0c97f8f629d4a050a9499cd016d990813c706cddee7ced1532",
+      "metadata": {}
+    }
+  }
+}

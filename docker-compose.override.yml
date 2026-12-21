@@ -1,0 +1,24 @@
+# Local override: connect api and worker to the external Chatterbox network and allow private HTTP base URLs
+# for OpenAI-compatible local providers (e.g. http://chatterbox-tts-api-cpu:4123/v1).
+services:
+  api:
+    environment:
+      AI_ALLOW_PRIVATE_BASE_URLS: "true"
+      TTS_ENABLED: "true"
+    networks:
+      - internal
+      - chatterbox
+
+  worker:
+    environment:
+      AI_ALLOW_PRIVATE_BASE_URLS: "true"
+      TTS_ENABLED: "true"
+      TTS_WORKER_CONCURRENCY: "1"
+    networks:
+      - internal
+      - chatterbox
+
+networks:
+  chatterbox:
+    external: true
+    name: docker_default

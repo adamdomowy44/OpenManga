@@ -1,0 +1,382 @@
+name: openmanga
+
+# Applied to every service: a container that is broken into starts with nothing it does not need.
+x-hardened: &hardened
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+
+x-app-env: &app-env
+  NODE_ENV: ${NODE_ENV:-production}
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  DATABASE_URL: postgres://${POSTGRES_USER:-openmanga}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-openmanga}
+  REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+  SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET}
+  CREDENTIALS_ENCRYPTION_KEY: ${CREDENTIALS_ENCRYPTION_KEY:-}
+  CREDENTIALS_ENCRYPTION_OLD_KEYS: ${CREDENTIALS_ENCRYPTION_OLD_KEYS:-}
+  COOKIE_SECURE: ${COOKIE_SECURE:-true}
+  AI_MOCK_MODE: ${AI_MOCK_MODE:-false}
+  INSTANCE_BUDGET_USD_MONTHLY: ${INSTANCE_BUDGET_USD_MONTHLY:-}
+  AI_MOCK_ALLOW_IN_PRODUCTION: ${AI_MOCK_ALLOW_IN_PRODUCTION:-false}
+  AI_ALLOW_PRIVATE_BASE_URLS: ${AI_ALLOW_PRIVATE_BASE_URLS:-false}
+  AI_TEXT_TIMEOUT_MS: ${AI_TEXT_TIMEOUT_MS:-900000}
+  AI_TEXT_MAX_CONCURRENCY: ${AI_TEXT_MAX_CONCURRENCY:-4}
+  AI_IMAGE_TIMEOUT_MS: ${AI_IMAGE_TIMEOUT_MS:-300000}
+  AI_IMAGE_MAX_CONCURRENCY: ${AI_IMAGE_MAX_CONCURRENCY:-8}
+  IMAGE_QUALITY: ${IMAGE_QUALITY:-low}
+  IMAGE_SIZES: ${IMAGE_SIZES:-2048x1152,1152x2048,1792x1024,1024x1792,1536x1024,1024x1536,1408x1408}
+  REFERENCE_MAX_WIDTH: ${REFERENCE_MAX_WIDTH:-192}
+  REFERENCE_MAX_HEIGHT: ${REFERENCE_MAX_HEIGHT:-288}
+  FLAT_RATE_REFERENCE_MAX_WIDTH: ${FLAT_RATE_REFERENCE_MAX_WIDTH:-768}
+  FLAT_RATE_REFERENCE_MAX_HEIGHT: ${FLAT_RATE_REFERENCE_MAX_HEIGHT:-1152}
+  REFERENCE_FIT: ${REFERENCE_FIT:-inside}
+  REFERENCE_FORMAT: ${REFERENCE_FORMAT:-webp}
+  REFERENCE_QUALITY: ${REFERENCE_QUALITY:-85}
+  REFERENCE_ALLOW_UPSCALE: ${REFERENCE_ALLOW_UPSCALE:-false}
+  STORAGE_DRIVER: ${STORAGE_DRIVER:-local}
+  ASSET_ROOT: /data/assets
+  S3_ENDPOINT: ${S3_ENDPOINT:-}
+  S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:-}
+  S3_BUCKET: ${S3_BUCKET:-}
+  S3_REGION: ${S3_REGION:-us-east-1}
+  S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+  S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+  S3_SESSION_TOKEN: ${S3_SESSION_TOKEN:-}
+  S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-false}
+  S3_PREFIX: ${S3_PREFIX:-}
+  S3_PRESIGN_EXPIRES_SECONDS: ${S3_PRESIGN_EXPIRES_SECONDS:-900}
+  TEMP_ROOT: /data/tmp
+  TTS_ENABLED: ${TTS_ENABLED:-true}
+  TTS_PROVIDER: ${TTS_PROVIDER:-kokoro}
+  KOKORO_URL: http://kokoro:8000
+  # Speech recognition for importing narration recorded elsewhere (compose profile `stt`).
+  WHISPER_URL: ${WHISPER_URL:-http://whisper:8000}
+  KOKORO_DEFAULT_VOICE: ${KOKORO_DEFAULT_VOICE:-af_heart}
+  KOKORO_DEFAULT_SPEED: ${KOKORO_DEFAULT_SPEED:-1.0}
+  NARRATION_SEGMENT_MAX_CHARS: ${NARRATION_SEGMENT_MAX_CHARS:-400}
+  TTS_TRIM_SILENCE: ${TTS_TRIM_SILENCE:-true}
+  TTS_TRIM_THRESHOLD_DB: ${TTS_TRIM_THRESHOLD_DB:--45}
+  TTS_TRIM_KEEP_MS: ${TTS_TRIM_KEEP_MS:-25}
+  APP_PUBLIC_URL: ${APP_PUBLIC_URL:-http://localhost:3480/app}
+  API_PUBLIC_URL: ${API_PUBLIC_URL:-http://localhost:3480/api}
+  CDN_PUBLIC_URL: ${CDN_PUBLIC_URL:-http://localhost:3480/cdn}
+  SESSION_TTL_DAYS: ${SESSION_TTL_DAYS:-30}
+  RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-2000}
+  RATE_LIMIT_ANON_PER_MINUTE: ${RATE_LIMIT_ANON_PER_MINUTE:-300}
+  REGISTER_LIMIT_PER_HOUR: ${REGISTER_LIMIT_PER_HOUR:-10}
+  LOGIN_MAX_ATTEMPTS: ${LOGIN_MAX_ATTEMPTS:-10}
+  UPLOAD_MAX_BYTES: ${UPLOAD_MAX_BYTES:-15728640}
+  # Keep in step with client_max_body_size on /api/projects/import in deploy/nginx/default.conf.
+  IMPORT_MAX_UPLOAD_MB: ${IMPORT_MAX_UPLOAD_MB:-4096}
+  IMPORT_MAX_ENTRY_MB: ${IMPORT_MAX_ENTRY_MB:-512}
+  IMPORT_MAX_COMPRESSION_RATIO: ${IMPORT_MAX_COMPRESSION_RATIO:-5}
+  REGISTRATION_ENABLED: ${REGISTRATION_ENABLED:-false}
+  DEV_MAILBOX_ENABLED: ${DEV_MAILBOX_ENABLED:-false}
+  API_DOCS_ENABLED: ${API_DOCS_ENABLED:-false}
+  MCP_ENABLED: ${MCP_ENABLED:-true}
+  MCP_PUBLIC_URL: ${MCP_PUBLIC_URL:-}
+  MCP_AUTH_ISSUER: ${MCP_AUTH_ISSUER:-}
+  MCP_ALLOWED_HOSTS: ${MCP_ALLOWED_HOSTS:-}
+  MCP_TOKEN_SECRET: ${MCP_TOKEN_SECRET:-}
+  MCP_ACCESS_TOKEN_TTL_MINUTES: ${MCP_ACCESS_TOKEN_TTL_MINUTES:-15}
+  MCP_REFRESH_TOKEN_TTL_DAYS: ${MCP_REFRESH_TOKEN_TTL_DAYS:-30}
+  MCP_AUTH_CODE_TTL_SECONDS: ${MCP_AUTH_CODE_TTL_SECONDS:-300}
+  MCP_APPROVAL_TTL_MINUTES: ${MCP_APPROVAL_TTL_MINUTES:-1440}
+  MCP_BULK_APPROVAL_THRESHOLD: ${MCP_BULK_APPROVAL_THRESHOLD:-25}
+  MCP_RATE_LIMIT_PER_MINUTE: ${MCP_RATE_LIMIT_PER_MINUTE:-750}
+  GOOGLE_OAUTH_CLIENT_ID: ${GOOGLE_OAUTH_CLIENT_ID:-}
+  GOOGLE_OAUTH_CLIENT_SECRET: ${GOOGLE_OAUTH_CLIENT_SECRET:-}
+  YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+  MCP_CIMD_ALLOW_PRIVATE: ${MCP_CIMD_ALLOW_PRIVATE:-false}
+  IMAGE_WORKER_CONCURRENCY: ${IMAGE_WORKER_CONCURRENCY:-24}
+  IMAGE_EDIT_WORKER_CONCURRENCY: ${IMAGE_EDIT_WORKER_CONCURRENCY:-6}
+  VIDEO_WORKER_CONCURRENCY: ${VIDEO_WORKER_CONCURRENCY:-2}
+  TEXT_WORKER_CONCURRENCY: ${TEXT_WORKER_CONCURRENCY:-4}
+  TTS_WORKER_CONCURRENCY: ${TTS_WORKER_CONCURRENCY:-4}
+  EXPORT_WORKER_CONCURRENCY: ${EXPORT_WORKER_CONCURRENCY:-1}
+  RENDER_WORKER_CONCURRENCY: ${RENDER_WORKER_CONCURRENCY:-1}
+  WORKER_QUEUES: ${WORKER_QUEUES:-}
+  WORKER_CAPABILITIES: ${WORKER_CAPABILITIES:-}
+  VIDEO_ENCODE_CONCURRENCY: ${VIDEO_ENCODE_CONCURRENCY:-4}
+  STALLED_JOB_TIMEOUT_MINUTES: ${STALLED_JOB_TIMEOUT_MINUTES:-120}
+  OPENAI_BATCH_MAX_ENQUEUED_TOKENS: ${OPENAI_BATCH_MAX_ENQUEUED_TOKENS:-1000000}
+  BATCH_POLL_INTERVAL_SECONDS: ${BATCH_POLL_INTERVAL_SECONDS:-300}
+  BATCH_MAX_IN_FLIGHT_IMAGE: ${BATCH_MAX_IN_FLIGHT_IMAGE:-4}
+  BATCH_MAX_IN_FLIGHT_TEXT: ${BATCH_MAX_IN_FLIGHT_TEXT:-16}
+
+services:
+  postgres:
+    <<: *hardened
+    mem_limit: 1g
+    cap_add: ["CHOWN", "SETUID", "SETGID", "DAC_OVERRIDE", "FOWNER"]
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-openmanga}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-openmanga}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [internal]
+
+  redis:
+    <<: *hardened
+    mem_limit: 768m
+    cap_add: ["CHOWN", "SETUID", "SETGID", "DAC_OVERRIDE", "FOWNER"]
+    image: redis:7-alpine
+    restart: unless-stopped
+    command:
+      [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--maxmemory",
+        "${REDIS_MAXMEMORY:-512mb}",
+        "--maxmemory-policy",
+        "noeviction",
+      ]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [internal]
+
+  kokoro:
+    <<: *hardened
+    mem_limit: 6g
+    build: ./services/kokoro
+    image: openmanga-kokoro:1
+    restart: unless-stopped
+    environment:
+      HF_HOME: /cache/huggingface
+      KOKORO_DEVICE: cpu
+      KOKORO_PRELOAD_VOICES: af_heart
+      # 4 processes x 2 threads fits 8 cores; measured serial throughput was ~18 segments/min.
+      KOKORO_WORKERS: ${KOKORO_WORKERS:-4}
+      OMP_NUM_THREADS: ${KOKORO_THREADS:-2}
+      MKL_NUM_THREADS: ${KOKORO_THREADS:-2}
+      # The model processes stop after this long without a request and start again on the next one (0 = never stop).
+      KOKORO_IDLE_UNLOAD_SECONDS: ${KOKORO_IDLE_UNLOAD_SECONDS:-600}
+    volumes:
+      - kokoro-cache:/cache
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status==200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+    networks: [internal]
+    profiles: ["tts"]
+
+  whisper:
+    <<: *hardened
+    mem_limit: 4g
+    build: ./services/whisper
+    image: openmanga-whisper:1
+    restart: unless-stopped
+    environment:
+      HF_HOME: /cache/huggingface
+      WHISPER_MODEL: ${WHISPER_MODEL:-large-v3-turbo}
+      # 0 = every core; an import runs one transcription at a time.
+      WHISPER_THREADS: ${WHISPER_THREADS:-0}
+      # The model process stops after this long without a request and starts again on the next one (0 = never stop).
+      WHISPER_IDLE_UNLOAD_SECONDS: ${WHISPER_IDLE_UNLOAD_SECONDS:-300}
+    volumes:
+      - whisper-cache:/cache
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status==200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+    networks: [internal]
+    profiles: ["stt"]
+
+  mock-ai:
+    <<: *hardened
+    mem_limit: 512m
+    image: openmanga-app:1
+    restart: unless-stopped
+    command: ["bun", "apps/mock-ai/src/server.ts"]
+    environment:
+      MOCK_AI_PORT: "4010"
+    networks: [internal]
+    profiles: ["mock"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  migrate:
+    <<: *hardened
+    mem_limit: 1g
+    build:
+      context: .
+      dockerfile: deploy/docker/app.Dockerfile
+      args:
+        GIT_SHA: "${GIT_SHA:-}"
+        # Optional CLIs, each only for one subscription provider (see .env.example). Rebuild after changing.
+        WITH_CLAUDE_CODE: "${WITH_CLAUDE_CODE:-false}"
+        WITH_CODEX_CLI: "${WITH_CODEX_CLI:-false}"
+    image: openmanga-app:1
+    command: ["bun", "apps/api/src/cli/bootstrap.ts"]
+    environment:
+      <<: *app-env
+      # Only the bootstrap container needs these, so they stay out of the long-running services' environments.
+      INITIAL_ADMIN_USERNAME: ${INITIAL_ADMIN_USERNAME:-}
+      INITIAL_ADMIN_EMAIL: ${INITIAL_ADMIN_EMAIL:-}
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD:-}
+    volumes:
+      - assets-data:/data/assets
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [internal]
+
+  api:
+    <<: *hardened
+    mem_limit: 1g
+    image: openmanga-app:1
+    restart: unless-stopped
+    command: ["bun", "apps/api/src/server.ts"]
+    environment: *app-env
+    volumes:
+      - assets-data:/data/assets
+      - tmp-data:/data/tmp
+      # The server's ChatGPT sign-in for "ChatGPT subscription" keys (bun run codex:login).
+      - agent-login:/data/agent-login
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+
+  worker:
+    <<: *hardened
+    mem_limit: 6g
+    image: openmanga-app:1
+    restart: unless-stopped
+    command: ["bun", "apps/worker/src/standby.ts"]
+    # Let in-flight image requests (up to AI_IMAGE_TIMEOUT_MS) finish instead of being killed and paid for twice.
+    stop_grace_period: 6m
+    environment: *app-env
+    volumes:
+      - assets-data:/data/assets
+      - tmp-data:/data/tmp
+      - agent-login:/data/agent-login
+    healthcheck:
+      # The worker touches a heartbeat file every 30 s; stale for 2 min = event loop stuck or process wedged.
+      test: ["CMD-SHELL", "test -f /tmp/worker-heartbeat && [ $$(( $$(date +%s) - $$(stat -c %Y /tmp/worker-heartbeat) )) -lt 120 ]"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    networks: [internal]
+
+  # A worker that takes only video renders and imports, e.g. on a bigger CPU budget, so a long render never shares
+  # cores or a slot with the rest. To use it, uncomment, and set WORKER_QUEUES in .env to every other queue so the
+  # main worker stops taking renders (see docs/DEPLOYMENT.md, "Dedicated render worker").
+  # worker-render:
+  #   <<: *hardened
+  #   mem_limit: 6g
+  #   image: openmanga-app:1
+  #   restart: unless-stopped
+  #   command: ["bun", "apps/worker/src/standby.ts"]
+  #   stop_grace_period: 6m
+  #   environment:
+  #     <<: *app-env
+  #     WORKER_QUEUES: render
+  #   volumes:
+  #     - assets-data:/data/assets
+  #     - tmp-data:/data/tmp
+  #     - agent-login:/data/agent-login
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "test -f /tmp/worker-heartbeat && [ $$(( $$(date +%s) - $$(stat -c %Y /tmp/worker-heartbeat) )) -lt 120 ]"]
+  #     interval: 30s
+  #     timeout: 5s
+  #     retries: 3
+  #     start_period: 60s
+  #   depends_on:
+  #     migrate:
+  #       condition: service_completed_successfully
+  #     redis:
+  #       condition: service_healthy
+  #   networks: [internal]
+
+  nginx:
+    <<: *hardened
+    mem_limit: 256m
+    cap_add: ["CHOWN", "SETUID", "SETGID", "DAC_OVERRIDE", "NET_BIND_SERVICE"]
+    build:
+      context: .
+      dockerfile: deploy/docker/nginx.Dockerfile
+      args:
+        GIT_SHA: "${GIT_SHA:-}"
+    image: openmanga-nginx:1
+    restart: unless-stopped
+    environment:
+      # With STORAGE_DRIVER=s3 the app loads images and media from the bucket: its origin must be in the CSP.
+      ASSET_CSP_ORIGIN: ${ASSET_CSP_ORIGIN:-}
+    ports:
+      # 8080, not 80: the published listener never trusts a client-supplied CF-Connecting-IP (see default.conf).
+      - "${NGINX_BIND:-127.0.0.1}:${NGINX_PORT:-3480}:8080"
+    volumes:
+      - assets-data:/data/assets:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [internal, edge]
+
+  cloudflared:
+    <<: *hardened
+    mem_limit: 256m
+    image: cloudflare/cloudflared:2026.10.7
+    restart: unless-stopped
+    user: "${CLOUDFLARED_UID:-65532}"
+    # http2 transport: QUIC/UDP is often blocked from Docker bridge networks.
+    command: ["tunnel", "--no-autoupdate", "--protocol", "${CLOUDFLARED_PROTOCOL:-http2}", "--config", "/etc/cloudflared/config.yml", "run"]
+    volumes:
+      - ${CLOUDFLARED_CONFIG:-./deploy/cloudflared/config.yml}:/etc/cloudflared/config.yml:ro
+      - ${CLOUDFLARED_CREDENTIALS:-./deploy/cloudflared/credentials.json}:/etc/cloudflared/credentials.json:ro
+    depends_on:
+      nginx:
+        condition: service_healthy
+    networks: [edge]
+    profiles: ["tunnel"]
+
+volumes:
+  postgres-data:
+  redis-data:
+  assets-data:
+  tmp-data:
+  agent-login:
+  kokoro-cache:
+  whisper-cache:
+
+networks:
+  internal:
+    name: openmanga_internal
+  edge:
+    name: openmanga_edge

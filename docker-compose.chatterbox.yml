@@ -1,0 +1,466 @@
+name: openmanga
+
+# Pojedynczy plik Compose dla OpenManga (Podman / Docker) bez Kokoro, z chatterbox-tts-api (PL / multilingual).
+# Uruchomienie: podman compose -f docker-compose.chatterbox.yml up -d --build
+# Wgranie polskiej próbki głosu: http://127.0.0.1:4123/docs (POST /voices z language=pl).
+
+x-hardened: &hardened
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+
+x-app-env: &app-env
+  NODE_ENV: ${NODE_ENV:-production}
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  DATABASE_URL: postgres://${POSTGRES_USER:-openmanga}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-openmanga}
+  REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+  SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET}
+  CREDENTIALS_ENCRYPTION_KEY: ${CREDENTIALS_ENCRYPTION_KEY:-}
+  CREDENTIALS_ENCRYPTION_OLD_KEYS: ${CREDENTIALS_ENCRYPTION_OLD_KEYS:-}
+  COOKIE_SECURE: ${COOKIE_SECURE:-true}
+  AI_MOCK_MODE: ${AI_MOCK_MODE:-false}
+  INSTANCE_BUDGET_USD_MONTHLY: ${INSTANCE_BUDGET_USD_MONTHLY:-}
+  AI_MOCK_ALLOW_IN_PRODUCTION: ${AI_MOCK_ALLOW_IN_PRODUCTION:-false}
+  AI_ALLOW_PRIVATE_BASE_URLS: ${AI_ALLOW_PRIVATE_BASE_URLS:-false}
+  AI_TEXT_TIMEOUT_MS: ${AI_TEXT_TIMEOUT_MS:-900000}
+  AI_TEXT_MAX_CONCURRENCY: ${AI_TEXT_MAX_CONCURRENCY:-4}
+  AI_IMAGE_TIMEOUT_MS: ${AI_IMAGE_TIMEOUT_MS:-300000}
+  AI_IMAGE_MAX_CONCURRENCY: ${AI_IMAGE_MAX_CONCURRENCY:-8}
+  IMAGE_QUALITY: ${IMAGE_QUALITY:-low}
+  IMAGE_SIZES: ${IMAGE_SIZES:-2048x1152,1152x2048,1792x1024,1024x1792,1536x1024,1024x1536,1408x1408}
+  REFERENCE_MAX_WIDTH: ${REFERENCE_MAX_WIDTH:-192}
+  REFERENCE_MAX_HEIGHT: ${REFERENCE_MAX_HEIGHT:-288}
+  FLAT_RATE_REFERENCE_MAX_WIDTH: ${FLAT_RATE_REFERENCE_MAX_WIDTH:-768}
+  FLAT_RATE_REFERENCE_MAX_HEIGHT: ${FLAT_RATE_REFERENCE_MAX_HEIGHT:-1152}
+  REFERENCE_FIT: ${REFERENCE_FIT:-inside}
+  REFERENCE_FORMAT: ${REFERENCE_FORMAT:-webp}
+  REFERENCE_QUALITY: ${REFERENCE_QUALITY:-85}
+  REFERENCE_ALLOW_UPSCALE: ${REFERENCE_ALLOW_UPSCALE:-false}
+  STORAGE_DRIVER: ${STORAGE_DRIVER:-local}
+  ASSET_ROOT: /data/assets
+  S3_ENDPOINT: ${S3_ENDPOINT:-}
+  S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:-}
+  S3_BUCKET: ${S3_BUCKET:-}
+  S3_REGION: ${S3_REGION:-us-east-1}
+  S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+  S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+  S3_SESSION_TOKEN: ${S3_SESSION_TOKEN:-}
+  S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-false}
+  S3_PREFIX: ${S3_PREFIX:-}
+  S3_PRESIGN_EXPIRES_SECONDS: ${S3_PRESIGN_EXPIRES_SECONDS:-900}
+  TEMP_ROOT: /data/tmp
+  # Lokalny TTS kierowany na wbudowany adapter chatterbox-bridge (zgodny z kontraktem /health, /voices, /synthesize).
+  TTS_ENABLED: ${TTS_ENABLED:-true}
+  TTS_PROVIDER: ${TTS_PROVIDER:-kokoro}
+  KOKORO_URL: http://chatterbox-bridge:8000
+  WHISPER_URL: ${WHISPER_URL:-http://whisper:8000}
+  KOKORO_DEFAULT_VOICE: ${KOKORO_DEFAULT_VOICE:-default}
+  KOKORO_DEFAULT_SPEED: ${KOKORO_DEFAULT_SPEED:-1.0}
+  NARRATION_SEGMENT_MAX_CHARS: ${NARRATION_SEGMENT_MAX_CHARS:-400}
+  TTS_TRIM_SILENCE: ${TTS_TRIM_SILENCE:-true}
+  TTS_TRIM_THRESHOLD_DB: ${TTS_TRIM_THRESHOLD_DB:--45}
+  TTS_TRIM_KEEP_MS: ${TTS_TRIM_KEEP_MS:-25}
+  APP_PUBLIC_URL: ${APP_PUBLIC_URL:-http://localhost:3480/app}
+  API_PUBLIC_URL: ${API_PUBLIC_URL:-http://localhost:3480/api}
+  CDN_PUBLIC_URL: ${CDN_PUBLIC_URL:-http://localhost:3480/cdn}
+  SESSION_TTL_DAYS: ${SESSION_TTL_DAYS:-30}
+  RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-2000}
+  RATE_LIMIT_ANON_PER_MINUTE: ${RATE_LIMIT_ANON_PER_MINUTE:-300}
+  REGISTER_LIMIT_PER_HOUR: ${REGISTER_LIMIT_PER_HOUR:-10}
+  LOGIN_MAX_ATTEMPTS: ${LOGIN_MAX_ATTEMPTS:-10}
+  UPLOAD_MAX_BYTES: ${UPLOAD_MAX_BYTES:-15728640}
+  IMPORT_MAX_UPLOAD_MB: ${IMPORT_MAX_UPLOAD_MB:-4096}
+  IMPORT_MAX_ENTRY_MB: ${IMPORT_MAX_ENTRY_MB:-512}
+  IMPORT_MAX_COMPRESSION_RATIO: ${IMPORT_MAX_COMPRESSION_RATIO:-5}
+  REGISTRATION_ENABLED: ${REGISTRATION_ENABLED:-false}
+  DEV_MAILBOX_ENABLED: ${DEV_MAILBOX_ENABLED:-false}
+  API_DOCS_ENABLED: ${API_DOCS_ENABLED:-false}
+  MCP_ENABLED: ${MCP_ENABLED:-true}
+  MCP_PUBLIC_URL: ${MCP_PUBLIC_URL:-}
+  MCP_AUTH_ISSUER: ${MCP_AUTH_ISSUER:-}
+  MCP_ALLOWED_HOSTS: ${MCP_ALLOWED_HOSTS:-}
+  MCP_TOKEN_SECRET: ${MCP_TOKEN_SECRET:-}
+  MCP_ACCESS_TOKEN_TTL_MINUTES: ${MCP_ACCESS_TOKEN_TTL_MINUTES:-15}
+  MCP_REFRESH_TOKEN_TTL_DAYS: ${MCP_REFRESH_TOKEN_TTL_DAYS:-30}
+  MCP_AUTH_CODE_TTL_SECONDS: ${MCP_AUTH_CODE_TTL_SECONDS:-300}
+  MCP_APPROVAL_TTL_MINUTES: ${MCP_APPROVAL_TTL_MINUTES:-1440}
+  MCP_BULK_APPROVAL_THRESHOLD: ${MCP_BULK_APPROVAL_THRESHOLD:-25}
+  MCP_RATE_LIMIT_PER_MINUTE: ${MCP_RATE_LIMIT_PER_MINUTE:-750}
+  GOOGLE_OAUTH_CLIENT_ID: ${GOOGLE_OAUTH_CLIENT_ID:-}
+  GOOGLE_OAUTH_CLIENT_SECRET: ${GOOGLE_OAUTH_CLIENT_SECRET:-}
+  YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+  MCP_CIMD_ALLOW_PRIVATE: ${MCP_CIMD_ALLOW_PRIVATE:-false}
+  IMAGE_WORKER_CONCURRENCY: ${IMAGE_WORKER_CONCURRENCY:-24}
+  IMAGE_EDIT_WORKER_CONCURRENCY: ${IMAGE_EDIT_WORKER_CONCURRENCY:-6}
+  VIDEO_WORKER_CONCURRENCY: ${VIDEO_WORKER_CONCURRENCY:-2}
+  TEXT_WORKER_CONCURRENCY: ${TEXT_WORKER_CONCURRENCY:-4}
+  # Chatterbox jest cięższy niż Kokoro: domyślnie 1 równoległa synteza chroni przed OOM.
+  TTS_WORKER_CONCURRENCY: ${TTS_WORKER_CONCURRENCY:-1}
+  EXPORT_WORKER_CONCURRENCY: ${EXPORT_WORKER_CONCURRENCY:-1}
+  RENDER_WORKER_CONCURRENCY: ${RENDER_WORKER_CONCURRENCY:-1}
+  WORKER_QUEUES: ${WORKER_QUEUES:-}
+  WORKER_CAPABILITIES: ${WORKER_CAPABILITIES:-}
+  VIDEO_ENCODE_CONCURRENCY: ${VIDEO_ENCODE_CONCURRENCY:-4}
+  STALLED_JOB_TIMEOUT_MINUTES: ${STALLED_JOB_TIMEOUT_MINUTES:-120}
+  OPENAI_BATCH_MAX_ENQUEUED_TOKENS: ${OPENAI_BATCH_MAX_ENQUEUED_TOKENS:-1000000}
+  BATCH_POLL_INTERVAL_SECONDS: ${BATCH_POLL_INTERVAL_SECONDS:-300}
+  BATCH_MAX_IN_FLIGHT_IMAGE: ${BATCH_MAX_IN_FLIGHT_IMAGE:-4}
+  BATCH_MAX_IN_FLIGHT_TEXT: ${BATCH_MAX_IN_FLIGHT_TEXT:-16}
+
+services:
+  postgres:
+    <<: *hardened
+    mem_limit: 1g
+    cap_add: ["CHOWN", "SETUID", "SETGID", "DAC_OVERRIDE", "FOWNER"]
+    image: docker.io/library/postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-openmanga}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-openmanga}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [internal]
+
+  redis:
+    <<: *hardened
+    mem_limit: 768m
+    cap_add: ["CHOWN", "SETUID", "SETGID", "DAC_OVERRIDE", "FOWNER"]
+    image: docker.io/library/redis:7-alpine
+    restart: unless-stopped
+    command:
+      [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--maxmemory",
+        "${REDIS_MAXMEMORY:-512mb}",
+        "--maxmemory-policy",
+        "noeviction",
+      ]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [internal]
+
+  # Zastępuje Kokoro: wielojęzyczny Chatterbox TTS (obsługuje język polski i klonowanie głosu).
+  # Dla CPU użyj w .env: CHATTERBOX_IMAGE=docker.io/travisvn/chatterbox-tts-api:latest-cpu oraz CHATTERBOX_DEVICE=cpu.
+  # Dla GPU NVIDIA w Podmanie odkomentuj sekcję devices poniżej (CDI) i ustaw CHATTERBOX_DEVICE=cuda.
+  chatterbox-tts-api:
+    <<: *hardened
+    mem_limit: ${CHATTERBOX_MEM_LIMIT:-8g}
+    image: ${CHATTERBOX_IMAGE:-docker.io/travisvn/chatterbox-tts-api:latest}
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: "4123"
+      DEVICE: ${CHATTERBOX_DEVICE:-cpu}
+      TTS_MODEL_TYPE: ${CHATTERBOX_MODEL_TYPE:-multilingual}
+      USE_MULTILINGUAL_MODEL: ${CHATTERBOX_MULTILINGUAL:-true}
+      EXAGGERATION: ${CHATTERBOX_EXAGGERATION:-0.5}
+      CFG_WEIGHT: ${CHATTERBOX_CFG_WEIGHT:-0.5}
+      TEMPERATURE: ${CHATTERBOX_TEMPERATURE:-0.8}
+      MODEL_CACHE_DIR: /cache
+      HF_HOME: /cache/huggingface
+      VOICE_LIBRARY_DIR: /app/voices
+    # Odkomentuj przy karcie NVIDIA i skonfigurowanym CDI w Podmanie:
+    # devices:
+    #   - nvidia.com/gpu=all
+    ports:
+      - "${CHATTERBOX_BIND:-127.0.0.1}:${CHATTERBOX_PORT:-4123}:4123"
+    volumes:
+      - chatterbox-cache:/cache
+      - chatterbox-voices:/app/voices
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:4123/health', timeout=5).status==200 else 1)",
+        ]
+      interval: 15s
+      timeout: 10s
+      retries: 40
+      start_period: 60s
+    networks: [internal, edge]
+
+  # Lekki bezplikowy adapter protokołu OpenManga (/health, /voices, /synthesize -> WAV) na chatterbox-tts-api (/v1/audio/speech).
+  # Eliminuje niezgodność formatu PCM vs WAV oraz pozwala pokazać wgrane polskie głosy bezpośrednio w Settings -> Narration voice.
+  chatterbox-bridge:
+    <<: *hardened
+    mem_limit: 128m
+    image: docker.io/library/python:3.12-alpine
+    restart: unless-stopped
+    environment:
+      UPSTREAM_URL: http://chatterbox-tts-api:4123
+      UPSTREAM_TIMEOUT: ${CHATTERBOX_TIMEOUT_SECONDS:-180}
+    command:
+      - python
+      - -c
+      - |
+        import http.server, json, os, urllib.error, urllib.request
+        UP = os.environ["UPSTREAM_URL"].rstrip("/")
+        TO = float(os.environ.get("UPSTREAM_TIMEOUT", "180"))
+        DEFAULT_VOICE = {"id": "default", "name": "Chatterbox Default (Multilingual)", "language": "pl"}
+
+        def send_json(h, code, obj):
+            b = json.dumps(obj).encode()
+            h.send_response(code)
+            h.send_header("Content-Type", "application/json")
+            h.send_header("Content-Length", str(len(b)))
+            h.end_headers()
+            h.wfile.write(b)
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def log_message(self, fmt, *a):
+                pass
+
+            def do_GET(self):
+                if self.path == "/health":
+                    try:
+                        with urllib.request.urlopen(UP + "/health", timeout=5) as r:
+                            if r.status == 200:
+                                return send_json(self, 200, {"status": "ready", "model_version": "chatterbox-multilingual"})
+                    except Exception as e:
+                        return send_json(self, 503, {"status": "loading", "detail": str(e)})
+                    return send_json(self, 503, {"status": "loading"})
+
+                if self.path == "/voices":
+                    out = [DEFAULT_VOICE]
+                    seen = {"default"}
+                    try:
+                        with urllib.request.urlopen(UP + "/voices", timeout=10) as r:
+                            data = json.loads(r.read().decode("utf-8"))
+                            items = data.get("voices", data) if isinstance(data, dict) else data
+                            if isinstance(items, list):
+                                for v in items:
+                                    vid = v if isinstance(v, str) else (v.get("name") or v.get("id") or v.get("voice_name"))
+                                    if vid and vid not in seen:
+                                        seen.add(vid)
+                                        lang = (v.get("language") or "pl") if isinstance(v, dict) else "pl"
+                                        out.append({"id": vid, "name": vid, "language": lang})
+                    except Exception:
+                        pass
+                    return send_json(self, 200, {"voices": out})
+
+                send_json(self, 404, {"detail": "not found"})
+
+            def do_POST(self):
+                if self.path != "/synthesize":
+                    return send_json(self, 404, {"detail": "not found"})
+                n = int(self.headers.get("Content-Length", "0"))
+                req_body = json.loads(self.rfile.read(n) or b"{}")
+                payload = json.dumps({
+                    "model": "chatterbox",
+                    "input": req_body.get("text", ""),
+                    "voice": req_body.get("voice") or "default",
+                    "speed": req_body.get("speed", 1.0),
+                    "response_format": "wav",
+                }).encode("utf-8")
+                req = urllib.request.Request(
+                    UP + "/v1/audio/speech",
+                    data=payload,
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                try:
+                    with urllib.request.urlopen(req, timeout=TO) as r:
+                        wav = r.read()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "audio/wav")
+                    self.send_header("Content-Length", str(len(wav)))
+                    self.send_header("x-model-version", "chatterbox-multilingual")
+                    self.end_headers()
+                    self.wfile.write(wav)
+                except urllib.error.HTTPError as e:
+                    err = e.read().decode("utf-8", errors="ignore")
+                    send_json(self, e.code, {"detail": err[:300]})
+                except Exception as e:
+                    send_json(self, 502, {"detail": str(e)})
+
+        http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
+    depends_on:
+      chatterbox-tts-api:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/voices', timeout=3).status==200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+
+  whisper:
+    <<: *hardened
+    mem_limit: 4g
+    build: ./services/whisper
+    image: openmanga-whisper:1
+    restart: unless-stopped
+    environment:
+      HF_HOME: /cache/huggingface
+      WHISPER_MODEL: ${WHISPER_MODEL:-large-v3-turbo}
+      WHISPER_THREADS: ${WHISPER_THREADS:-0}
+      WHISPER_IDLE_UNLOAD_SECONDS: ${WHISPER_IDLE_UNLOAD_SECONDS:-300}
+    volumes:
+      - whisper-cache:/cache
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status==200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+    networks: [internal]
+    profiles: ["stt"]
+
+  mock-ai:
+    <<: *hardened
+    mem_limit: 512m
+    image: openmanga-app:1
+    restart: unless-stopped
+    command: ["bun", "apps/mock-ai/src/server.ts"]
+    environment:
+      MOCK_AI_PORT: "4010"
+    networks: [internal]
+    profiles: ["mock"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  migrate:
+    <<: *hardened
+    mem_limit: 1g
+    build:
+      context: .
+      dockerfile: deploy/docker/app.Dockerfile
+      args:
+        GIT_SHA: "${GIT_SHA:-}"
+        WITH_CLAUDE_CODE: "${WITH_CLAUDE_CODE:-false}"
+        WITH_CODEX_CLI: "${WITH_CODEX_CLI:-false}"
+    image: openmanga-app:1
+    command: ["bun", "apps/api/src/cli/bootstrap.ts"]
+    environment:
+      <<: *app-env
+      INITIAL_ADMIN_USERNAME: ${INITIAL_ADMIN_USERNAME:-}
+      INITIAL_ADMIN_EMAIL: ${INITIAL_ADMIN_EMAIL:-}
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD:-}
+    volumes:
+      - assets-data:/data/assets
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [internal]
+
+  api:
+    <<: *hardened
+    mem_limit: 1g
+    image: openmanga-app:1
+    restart: unless-stopped
+    command: ["bun", "apps/api/src/server.ts"]
+    environment: *app-env
+    volumes:
+      - assets-data:/data/assets
+      - tmp-data:/data/tmp
+      - agent-login:/data/agent-login
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+
+  worker:
+    <<: *hardened
+    mem_limit: 6g
+    image: openmanga-app:1
+    restart: unless-stopped
+    command: ["bun", "apps/worker/src/standby.ts"]
+    stop_grace_period: 6m
+    environment: *app-env
+    volumes:
+      - assets-data:/data/assets
+      - tmp-data:/data/tmp
+      - agent-login:/data/agent-login
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/worker-heartbeat && [ $$(( $$(date +%s) - $$(stat -c %Y /tmp/worker-heartbeat) )) -lt 120 ]"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    networks: [internal]
+
+  nginx:
+    <<: *hardened
+    mem_limit: 256m
+    cap_add: ["CHOWN", "SETUID", "SETGID", "DAC_OVERRIDE", "NET_BIND_SERVICE"]
+    build:
+      context: .
+      dockerfile: deploy/docker/nginx.Dockerfile
+      args:
+        GIT_SHA: "${GIT_SHA:-}"
+    image: openmanga-nginx:1
+    restart: unless-stopped
+    environment:
+      ASSET_CSP_ORIGIN: ${ASSET_CSP_ORIGIN:-}
+    ports:
+      - "${NGINX_BIND:-127.0.0.1}:${NGINX_PORT:-3480}:8080"
+    volumes:
+      - assets-data:/data/assets:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [internal, edge]
+
+  cloudflared:
+    <<: *hardened
+    mem_limit: 256m
+    image: docker.io/cloudflare/cloudflared:2026.10.7
+    restart: unless-stopped
+    user: "${CLOUDFLARED_UID:-65532}"
+    command: ["tunnel", "--no-autoupdate", "--protocol", "${CLOUDFLARED_PROTOCOL:-http2}", "--config", "/etc/cloudflared/config.yml", "run"]
+    volumes:
+      - ${CLOUDFLARED_CONFIG:-./deploy/cloudflared/config.yml}:/etc/cloudflared/config.yml:ro
+      - ${CLOUDFLARED_CREDENTIALS:-./deploy/cloudflared/credentials.json}:/etc/cloudflared/credentials.json:ro
+    depends_on:
+      nginx:
+        condition: service_healthy
+    networks: [edge]
+    profiles: ["tunnel"]
+
+volumes:
+  postgres-data:
+  redis-data:
+  assets-data:
+  tmp-data:
+  agent-login:
+  chatterbox-cache:
+  chatterbox-voices:
+  whisper-cache:
+
+networks:
+  internal:
+    name: openmanga_internal
+  edge:
+    name: openmanga_edge
